@@ -31,7 +31,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
         body {
@@ -85,7 +85,7 @@
                     <h3 class="text-lg font-bold text-slate-800">Colar Matriz do Excel (TSV / CSV)</h3>
                     <p class="text-xs text-slate-500 mt-0.5">Copie o intervalo numérico no Excel e cole abaixo</p>
                 </div>
-                <button onclick="closePasteModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-200/60 transition">
+                <button type="button" onclick="closePasteModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-200/60 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -98,15 +98,15 @@
                         <li>Você também pode clicar direto em qualquer célula da tabela principal e pressionar <strong>Ctrl+V</strong>.</li>
                     </ul>
                 </div>
-                <textarea id="pasteTextarea" rows="7" placeholder="Exemplo (separado por Tab, ponto-e-vírgula ou espaço):&#10;210	12	5	8	15	45000&#10;14	180	22	6	9	32000&#10;..." class="w-full rounded-xl border border-slate-300 p-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-petrol-500 focus:border-petrol-500"></textarea>
-                <div class="flex items-center justify-between pt-2">
+                <textarea id="pasteTextarea" rows="7" placeholder="Exemplo (separado por Tab, ponto-e-vírgula ou espaço):&#10;312	52	19	10	16	415000&#10;8	179	24	11	15	195000&#10;..." class="w-full rounded-xl border border-slate-300 p-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-petrol-500 focus:border-petrol-500"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
                         <input type="checkbox" id="pasteHasHeaders" class="rounded border-slate-300 text-petrol-600 focus:ring-petrol-500">
                         <span>A primeira linha e primeira coluna contêm os nomes das classes</span>
                     </label>
                     <div class="flex gap-2">
-                        <button onclick="closePasteModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Cancelar</button>
-                        <button onclick="applyPastedData()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-petrol-600 text-white hover:bg-petrol-700 shadow-sm transition">Importar Dados</button>
+                        <button type="button" onclick="closePasteModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Cancelar</button>
+                        <button type="button" onclick="applyPastedData()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-petrol-600 text-white hover:bg-petrol-700 shadow-sm transition">Importar Dados</button>
                     </div>
                 </div>
             </div>
@@ -119,23 +119,23 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-petrol-800 text-petrol-100 text-xs font-medium mb-2 border border-petrol-700">
-                        <span>Sensoriamento Remoto & Geoprocessamento</span>
+                        <span>Sensoriamento Remoto &amp; Geoprocessamento</span>
                     </div>
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Avaliação de Acurácia e Matriz Populacional</h1>
                     <p class="text-petrol-100/80 text-sm mt-1">
-                        Baseado em Pontius Jr. & Millones (2011) e Pontius Jr. & Santacruz (2014) — <span class="italic">Quantidade, Alocação, Troca (Exchange) e Deslocamento (Shift)</span>
+                        Baseado em Pontius Jr. &amp; Millones (2011) e Pontius Jr. &amp; Santacruz (2014) — <span class="italic">Quantidade, Alocação, Troca (Exchange) e Deslocamento (Shift)</span>
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="loadExampleData()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petrol-700 hover:bg-petrol-600 text-white text-xs sm:text-sm font-medium border border-petrol-600 transition shadow-sm">
+                    <button type="button" onclick="loadExampleData()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petrol-700 hover:bg-petrol-600 text-white text-xs sm:text-sm font-medium border border-petrol-600 transition shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                         Carregar Exemplo
                     </button>
-                    <button onclick="openPasteModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+                    <button type="button" onclick="openPasteModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         Colar do Excel
                     </button>
-                    <button onclick="clearMatrix()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petrol-800/80 hover:bg-rose-600 text-petrol-100 hover:text-white text-xs sm:text-sm font-medium border border-petrol-700 hover:border-rose-500 transition">
+                    <button type="button" onclick="clearMatrix()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petrol-800/80 hover:bg-rose-600 text-petrol-100 hover:text-white text-xs sm:text-sm font-medium border border-petrol-700 hover:border-rose-500 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         Limpar Matriz
                     </button>
@@ -156,18 +156,21 @@
                         Número de Classes (J)
                     </label>
                     <div class="flex items-center gap-2">
-                        <button onclick="changeClassCount(-1)" class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-lg transition" title="Remover última classe">−</button>
-                        <input id="numClassesInput" type="number" min="2" max="40" value="5" onchange="setClassCount(this.value)" class="w-20 h-10 text-center font-bold text-slate-800 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-petrol-500 tabular-nums">
-                        <button onclick="changeClassCount(1)" class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-lg transition" title="Adicionar classe">+</button>
-                        <span class="text-xs text-slate-500 ml-1">Redimensiona sem perder dados</span>
+                        <button type="button" onclick="changeClassCount(-1)" class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-lg transition select-none" title="Remover última classe">−</button>
+                        <input id="numClassesInput" type="number" min="2" max="40" value="5"
+                            oninput="handleClassCountTyping(this.value)"
+                            onchange="setClassCount(this.value, true)"
+                            class="w-20 h-10 text-center font-bold text-slate-800 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-petrol-500 tabular-nums">
+                        <button type="button" onclick="changeClassCount(1)" class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-lg transition select-none" title="Adicionar classe">+</button>
+                        <span class="text-xs text-slate-500 ml-1">2 a 40 classes (preserva dados)</span>
                     </div>
                 </div>
 
                 <!-- Seletor de Ponderação Populacional -->
                 <div class="md:col-span-8">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
                         Método de Conversão para Matriz Populacional (<span class="italic font-serif">p<sub>ij</sub></span>)
-                    </label>
+                    </span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <label id="modeStratifiedCard" class="relative flex items-start gap-3 p-3 rounded-xl border-2 border-petrol-600 bg-petrol-50/60 cursor-pointer transition">
                             <input type="radio" name="weightingMode" value="stratified" checked onchange="setWeightingMode('stratified')" class="mt-0.5 text-petrol-600 focus:ring-petrol-500">
@@ -194,7 +197,7 @@
                 <div>
                     <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
                         <span class="w-6 h-6 rounded-lg bg-petrol-600 text-white text-xs flex items-center justify-center font-bold">1</span>
-                        Matriz de Confusão Amostral (<span class="font-serif italic">n<sub>ij</sub></span>) & População por Classe (<span class="font-serif italic">N<sub>i</sub></span>)
+                        Matriz de Confusão Amostral (<span class="font-serif italic">n<sub>ij</sub></span>) &amp; População por Classe (<span class="font-serif italic">N<sub>i</sub></span>)
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">
                         <strong>Linhas (i):</strong> Mapa Classificado / Predito &nbsp;|&nbsp; <strong>Colunas (j):</strong> Dados de Referência / Validado. Clique nos nomes das classes para renomear.
@@ -250,21 +253,21 @@
                         <div class="px-5 py-3 flex items-center justify-between hover:bg-slate-50/70">
                             <div>
                                 <span class="text-slate-600 font-medium">Coeficiente de concordância Kappa</span>
-                                <span class="block text-[11px] text-slate-400">Kappa padrão (Eq. 11)</span>
+                                <span class="block text-[11px] text-slate-400">Kappa padrão (Eq. 11, 2011)</span>
                             </div>
                             <span id="resKappa" class="font-bold text-slate-800 text-base">0,000</span>
                         </div>
                         <div class="px-5 py-3 flex items-center justify-between bg-emerald-50/40">
                             <div>
                                 <span class="text-emerald-950 font-semibold">Concordância total (%)</span>
-                                <span class="block text-[11px] text-emerald-700/80">Proporção correta C × 100 (Eq. 6)</span>
+                                <span class="block text-[11px] text-emerald-700/80">Proporção correta C × 100 (Eq. 6, 2011)</span>
                             </div>
                             <span id="resOverallAgreement" class="font-bold text-emerald-700 text-lg">0,000</span>
                         </div>
                         <div class="px-5 py-3 flex items-center justify-between bg-amber-50/40">
                             <div>
                                 <span class="text-amber-950 font-semibold">Discordância em relação à quantidade (%)</span>
-                                <span class="block text-[11px] text-amber-800/75">Componente Q × 100 (Eq. 3)</span>
+                                <span class="block text-[11px] text-amber-800/75">Componente Q × 100 (Eq. 3, 2011)</span>
                             </div>
                             <span id="resQuantityDis" class="font-bold text-amber-700 text-base">0,000</span>
                         </div>
@@ -334,26 +337,26 @@
                     <!-- Cabeçalho com Abas e Botões de Exportação -->
                     <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-1 bg-slate-200/70 p-1 rounded-xl">
-                            <button id="tabBtnClasses" onclick="switchResultTab('classes')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm transition">
+                            <button type="button" id="tabBtnClasses" onclick="switchResultTab('classes')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm transition">
                                 Por Classe
                             </button>
-                            <button id="tabBtnPairwise" onclick="switchResultTab('pairwise')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
+                            <button type="button" id="tabBtnPairwise" onclick="switchResultTab('pairwise')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
                                 Troca entre Pares (<span class="font-serif italic">ε<sub>ij</sub></span>)
                             </button>
-                            <button id="tabBtnPopMatrix" onclick="switchResultTab('popMatrix')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
+                            <button type="button" id="tabBtnPopMatrix" onclick="switchResultTab('popMatrix')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
                                 Matriz Pop. (<span class="font-serif italic">p<sub>ij</sub></span>)
                             </button>
-                            <button id="tabBtnPreview" onclick="switchResultTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
+                            <button type="button" id="tabBtnPreview" onclick="switchResultTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
                                 Texto Formatado
                             </button>
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <button onclick="copyResultsToExcel()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petrol-600 hover:bg-petrol-700 text-white text-xs font-semibold shadow-sm transition">
+                            <button type="button" onclick="copyResultsToExcel()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petrol-600 hover:bg-petrol-700 text-white text-xs font-semibold shadow-sm transition">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                                 Copiar para Excel
                             </button>
-                            <button onclick="downloadCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                            <button type="button" onclick="downloadCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                                 Baixar CSV
                             </button>
@@ -382,7 +385,7 @@
                             </tbody>
                         </table>
                         <div class="mt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                            <span>* <strong class="text-slate-600">c &gt; r</strong>: mapa superestima a área da classe &nbsp;|&nbsp; <strong class="text-slate-600">c &lt; r</strong>: mapa subestima a área da classe (Fig. 6, Pontius & Santacruz, 2014).</span>
+                            <span>* <strong class="text-slate-600">c &gt; r</strong>: mapa superestima a área da classe &nbsp;|&nbsp; <strong class="text-slate-600">c &lt; r</strong>: mapa subestima a área da classe (Fig. 6, Pontius &amp; Santacruz, 2014).</span>
                             <span>Soma de <span class="font-serif italic">q<sub>g</sub>, e<sub>g</sub>, s<sub>g</sub></span> dividida por 2 gera Q, E e S globais.</span>
                         </div>
                     </div>
@@ -393,8 +396,8 @@
                             <!-- Insight automático via JS -->
                         </div>
                         <div>
-                            <div class="flex items-center justify-between mb-2 px-1">
-                                <span class="text-xs font-semibold text-slate-600">Tabela 4 (Pontius & Santacruz, 2014) — Troca Recíproca entre Pares <span class="font-serif italic">ε<sub>ij</sub></span> (% da área de estudo)</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+                                <span class="text-xs font-semibold text-slate-600">Tabela 4 (Pontius &amp; Santacruz, 2014) — Troca Recíproca entre Pares <span class="font-serif italic">ε<sub>ij</sub></span> (% da área de estudo)</span>
                                 <span class="text-[11px] text-slate-400"><span class="font-serif italic">ε<sub>ij</sub> = 2 × min(p<sub>ij</sub>, p<sub>ji</sub>) × 100%</span></span>
                             </div>
                             <table id="pairwiseMatrixTable" class="w-full text-xs sm:text-sm border-collapse tabular-nums">
@@ -405,8 +408,8 @@
 
                     <!-- Aba 3: Matriz Populacional Estimada (Tabela 2 do artigo) -->
                     <div id="tabContentPopMatrix" class="p-4 overflow-x-auto custom-scroll hidden flex-1">
-                        <div class="flex items-center justify-between mb-2 px-1">
-                            <span class="text-xs font-semibold text-slate-600">Tabela 2 (Pontius & Millones, 2011) — Proporções Populacionais Estimadas (<span class="font-serif italic">p<sub>ij</sub></span>)</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+                            <span class="text-xs font-semibold text-slate-600">Tabela 2 (Pontius &amp; Millones, 2011) — Proporções Populacionais Estimadas (<span class="font-serif italic">p<sub>ij</sub></span>)</span>
                             <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
                                 <input type="checkbox" id="popAsPercent" onchange="calculateAndRenderResults()" class="rounded border-slate-300 text-petrol-600 focus:ring-petrol-500">
                                 <span>Exibir em porcentagem (%)</span>
@@ -422,8 +425,8 @@
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2.5">
                             <p class="text-xs text-slate-500">Formato tabulado copiado pelo botão <strong>"Copiar para Excel"</strong>:</p>
                             <label class="inline-flex items-center gap-2 text-xs font-medium text-petrol-800 bg-petrol-50 border border-petrol-200 px-3 py-1.5 rounded-lg cursor-pointer">
-                                <input type="checkbox" id="include2014InTSV" checked onchange="updateTSVPreview()" class="rounded border-petrol-300 text-petrol-600 focus:ring-petrol-500">
-                                <span>Incluir Troca (Exchange) e Deslocamento (Shift) de 2014</span>
+                                <input type="checkbox" id="include2014InTSV" onchange="updateTSVPreview()" class="rounded border-petrol-300 text-petrol-600 focus:ring-petrol-500">
+                                <span>Incluir Troca (Exchange) e Deslocamento (Shift) na cópia</span>
                             </label>
                         </div>
                         <pre id="tsvPreviewBox" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed flex-1 select-all"></pre>
@@ -438,7 +441,7 @@
                 <summary class="px-5 py-4 cursor-pointer flex items-center justify-between text-sm font-semibold text-slate-700 hover:bg-slate-50 transition list-none">
                     <span class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-petrol-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                        Memória de Cálculo — Equações de Pontius Jr. & Millones (2011) e Pontius Jr. & Santacruz (2014)
+                        Memória de Cálculo — Equações de Pontius Jr. &amp; Millones (2011) e Pontius Jr. &amp; Santacruz (2014)
                     </span>
                     <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </summary>
@@ -452,7 +455,7 @@
                         <p class="mt-1.5 text-[11px] text-slate-500">Onde <span class="font-serif italic">N<sub>i</sub></span> é a área ou total de pixels da classe mapeada <span class="font-serif italic">i</span>.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <h4 class="font-bold text-slate-800 mb-1">2. Quantidade & Alocação (2011)</h4>
+                        <h4 class="font-bold text-slate-800 mb-1">2. Quantidade &amp; Alocação (2011)</h4>
                         <p class="font-mono bg-white p-2 rounded-lg border border-slate-200 mt-1 text-[11px] text-slate-800 space-y-1">
                             <span class="block">q_g = |p_+g − p_g+| &nbsp;&rarr;&nbsp; Q = (Σ q_g) / 2</span>
                             <span class="block">a_g = 2·min(p_+g − p_gg, p_g+ − p_gg)</span>
@@ -461,7 +464,7 @@
                         <p class="mt-1.5 text-[11px] text-slate-500">Discordância Total: <span class="font-serif italic">D = 1 − C = Q + A</span>.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <h4 class="font-bold text-slate-800 mb-1">3. Troca & Deslocamento (2014)</h4>
+                        <h4 class="font-bold text-slate-800 mb-1">3. Troca &amp; Deslocamento (2014)</h4>
                         <p class="font-mono bg-white p-2 rounded-lg border border-slate-200 mt-1 text-[11px] text-slate-800 space-y-1">
                             <span class="block">d_g = (p_+g + p_g+) − 2·p_gg</span>
                             <span class="block">ε_ij = 2·min(p_ij, p_ji) &nbsp;(para i &gt; j)</span>
@@ -490,24 +493,65 @@
         Calculadora Web Independente (Client-Side) • Processamento 100% local no navegador • Pronta para GitHub Pages
     </footer>
 
-    <!-- Lógica Completa da Aplicação -->
+    <!-- Lógica Completa e Blindada da Aplicação -->
     <script>
         // =========================================================================
-        // ESTADO DA APLICAÇÃO (Preserva dados já digitados ao redimensionar J)
+        // ESTADO DA APLICAÇÃO E BLINDAGEM DE CAPACIDADE DA MATRIZ
         // =========================================================================
-        const MAX_CLASSES_CACHE = 50;
-        let state = {
+        const MIN_CLASSES = 2;
+        const MAX_CLASSES = 40;
+        const INITIAL_CACHE_SIZE = 50;
+
+        const state = {
             J: 5,
             mode: 'stratified', // 'stratified' | 'direct'
-            activeTab: 'classes', // 'classes' | 'popMatrix' | 'preview'
-            classNames: Array.from({ length: MAX_CLASSES_CACHE }, (_, idx) => `Classe ${idx + 1}`),
-            // Matriz n_ij [i][j] (cache amplo para nunca perder valores se diminuir e aumentar J)
-            n: Array.from({ length: MAX_CLASSES_CACHE }, () => Array(MAX_CLASSES_CACHE).fill(0)),
-            // Vetor N_i (Área ou Nº de pixels por classe mapeada)
-            N: Array(MAX_CLASSES_CACHE).fill(0),
-            // Último resultado calculado para exportação
+            activeTab: 'classes', // 'classes' | 'pairwise' | 'popMatrix' | 'preview'
+            classNames: Array.from({ length: INITIAL_CACHE_SIZE }, (_, idx) => `Classe ${idx + 1}`),
+            n: Array.from({ length: INITIAL_CACHE_SIZE }, () => Array(INITIAL_CACHE_SIZE).fill(0)),
+            N: Array(INITIAL_CACHE_SIZE).fill(0),
             lastResults: null
         };
+
+        /**
+         * Garante que state.classNames, state.N e todas as linhas e colunas de state.n
+         * tenham pelo menos `minSize` posições válidas inicializadas.
+         */
+        function ensureMatrixCapacity(minSize) {
+            const target = Math.max(minSize, INITIAL_CACHE_SIZE);
+
+            while (state.classNames.length < target) {
+                state.classNames.push(`Classe ${state.classNames.length + 1}`);
+            }
+
+            while (state.N.length < target) {
+                state.N.push(0);
+            }
+
+            while (state.n.length < target) {
+                state.n.push(Array(target).fill(0));
+            }
+
+            for (let i = 0; i < state.n.length; i++) {
+                if (!Array.isArray(state.n[i])) {
+                    state.n[i] = Array(target).fill(0);
+                } else {
+                    while (state.n[i].length < target) {
+                        state.n[i].push(0);
+                    }
+                }
+            }
+        }
+
+        function getCellN(i, j) {
+            if (!state.n[i]) return 0;
+            const val = state.n[i][j];
+            return Number.isFinite(val) && val >= 0 ? val : 0;
+        }
+
+        function getAreaN(i) {
+            const val = state.N[i];
+            return Number.isFinite(val) && val >= 0 ? val : 0;
+        }
 
         // =========================================================================
         // FORMATAÇÃO NUMÉRICA PADRÃO BRASILEIRO (pt-BR)
@@ -533,17 +577,18 @@
         }
 
         function fmtInt(val) {
-            if (val === null || val === undefined || Number.isNaN(val)) return '0';
+            if (val === null || val === undefined || Number.isNaN(val) || !Number.isFinite(val)) {
+                return '0';
+            }
             return Math.round(val).toLocaleString('pt-BR');
         }
 
-        // Parse flexível para números colados com vírgula ou ponto
         function parseFlexibleNumber(raw) {
-            if (typeof raw === 'number') return raw >= 0 ? raw : 0;
-            if (!raw) return 0;
+            if (typeof raw === 'number') return Number.isFinite(raw) && raw >= 0 ? raw : 0;
+            if (raw === null || raw === undefined) return 0;
             let str = String(raw).trim();
             if (!str) return 0;
-            // Se tiver ponto e vírgula (ex: 1.234,56 -> 1234.56)
+
             if (str.includes('.') && str.includes(',')) {
                 if (str.lastIndexOf(',') > str.lastIndexOf('.')) {
                     str = str.replace(/\./g, '').replace(',', '.');
@@ -553,8 +598,17 @@
             } else if (str.includes(',')) {
                 str = str.replace(',', '.');
             }
+
             const num = parseFloat(str);
             return Number.isFinite(num) && num >= 0 ? num : 0;
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
         // =========================================================================
@@ -566,6 +620,7 @@
             const content = document.getElementById('toastContent');
             const icon = document.getElementById('toastIcon');
             const msgEl = document.getElementById('toastMessage');
+            if (!toast || !content || !icon || !msgEl) return;
 
             msgEl.textContent = message;
             if (type === 'success') {
@@ -590,47 +645,63 @@
         }
 
         // =========================================================================
-        // CONTROLES DE CONFIGURAÇÃO (Número de Classes e Modo de Ponderação)
+        // CONTROLES DE CONFIGURAÇÃO (Número de Classes J e Modo de Ponderação)
         // =========================================================================
         function changeClassCount(delta) {
-            setClassCount(state.J + delta);
+            const nextVal = Math.min(MAX_CLASSES, Math.max(MIN_CLASSES, state.J + delta));
+            setClassCount(nextVal, true);
         }
 
-        function setClassCount(newVal) {
-            let parsed = parseInt(newVal, 10);
-            if (Number.isNaN(parsed) || parsed < 2) parsed = 2;
-            if (parsed > 40) parsed = 40;
+        /**
+         * Permite digitar números de 2 dígitos (ex: apagar e digitar "12") sem
+         * travar ou forçar "2" no meio da digitação de "10".
+         */
+        function handleClassCountTyping(rawVal) {
+            const trimmed = String(rawVal ?? '').trim();
+            if (trimmed === '') return; // Usuário está apagando para digitar novo número
+            const parsed = parseInt(trimmed, 10);
+            if (!Number.isNaN(parsed) && parsed >= MIN_CLASSES && parsed <= MAX_CLASSES && parsed !== state.J) {
+                setClassCount(parsed, false);
+            }
+        }
 
-            // Garante expansão do cache caso necessário
-            while (state.classNames.length < parsed) {
-                const idx = state.classNames.length;
-                state.classNames.push(`Classe ${idx + 1}`);
-                state.n.push(Array(MAX_CLASSES_CACHE).fill(0));
-                state.N.push(0);
+        function setClassCount(newVal, syncInputBox = true) {
+            let parsed = parseInt(String(newVal ?? '').trim(), 10);
+            if (Number.isNaN(parsed) || parsed < MIN_CLASSES) parsed = MIN_CLASSES;
+            if (parsed > MAX_CLASSES) parsed = MAX_CLASSES;
+
+            ensureMatrixCapacity(parsed);
+            state.J = parsed;
+
+            if (syncInputBox) {
+                const inputEl = document.getElementById('numClassesInput');
+                if (inputEl) inputEl.value = String(parsed);
             }
 
-            state.J = parsed;
-            document.getElementById('numClassesInput').value = parsed;
             renderSampleMatrix();
             calculateAndRenderResults();
         }
 
         function setWeightingMode(mode) {
-            state.mode = mode;
+            state.mode = mode === 'direct' ? 'direct' : 'stratified';
             const stratCard = document.getElementById('modeStratifiedCard');
             const directCard = document.getElementById('modeDirectCard');
             const badge = document.getElementById('badgeMode');
 
-            if (mode === 'stratified') {
-                stratCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border-2 border-petrol-600 bg-petrol-50/60 cursor-pointer transition';
-                directCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition';
-                badge.textContent = 'Ponderado por Área (Eq. 1)';
-                badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-petrol-100 text-petrol-800';
+            if (state.mode === 'stratified') {
+                if (stratCard) stratCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border-2 border-petrol-600 bg-petrol-50/60 cursor-pointer transition';
+                if (directCard) directCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition';
+                if (badge) {
+                    badge.textContent = 'Ponderado por Área (Eq. 1)';
+                    badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-petrol-100 text-petrol-800';
+                }
             } else {
-                directCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border-2 border-petrol-600 bg-petrol-50/60 cursor-pointer transition';
-                stratCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition';
-                badge.textContent = 'Matriz Amostral Direta';
-                badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+                if (directCard) directCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border-2 border-petrol-600 bg-petrol-50/60 cursor-pointer transition';
+                if (stratCard) stratCard.className = 'relative flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition';
+                if (badge) {
+                    badge.textContent = 'Matriz Amostral Direta';
+                    badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+                }
             }
 
             renderSampleMatrix();
@@ -656,6 +727,7 @@
             tabs.forEach(t => {
                 const btn = document.getElementById(btnIds[t]);
                 const content = document.getElementById(contentIds[t]);
+                if (!btn || !content) return;
                 if (t === tab) {
                     btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm transition';
                     content.classList.remove('hidden');
@@ -671,35 +743,36 @@
         // =========================================================================
         function renderSampleMatrix() {
             const J = state.J;
+            ensureMatrixCapacity(J);
             const isStratified = state.mode === 'stratified';
             const table = document.getElementById('sampleMatrixTable');
+            if (!table) return;
 
             let html = '<thead>';
-            // Super-cabeçalho
             html += '<tr class="text-[11px] uppercase tracking-wider text-slate-500">';
             html += '<th class="p-2 text-left font-semibold bg-slate-50 rounded-tl-xl border-b border-r border-slate-200 min-w-[140px]" rowspan="2">Mapa Classificado<br><span class="text-[10px] font-normal text-slate-400">(Linhas i)</span></th>';
             html += `<th class="p-2 text-center font-bold bg-slate-100/80 border-b border-slate-200 text-petrol-800" colspan="${J}">Dados de Referência / Validado <span class="font-normal text-slate-500">(Colunas j)</span></th>`;
-            html += '<th class="p-2 text-right font-semibold bg-slate-50 border-b border-l border-slate-200 min-w-[95px]" rowspan="2">Total Amostral<br><span class="font-serif italic lowercase font-normal text-slate-400">Σ n<sub>ij</sub></span></th>';
+            html += `<th class="p-2 text-right font-semibold bg-slate-50 border-b border-l border-slate-200 min-w-[95px] ${!isStratified ? 'rounded-tr-xl' : ''}" rowspan="2">Total Amostral<br><span class="font-serif italic lowercase font-normal text-slate-400">Σ n<sub>ij</sub></span></th>`;
             if (isStratified) {
                 html += '<th class="p-2 text-right font-bold bg-petrol-50 text-petrol-900 border-b border-l border-petrol-200 rounded-tr-xl min-w-[145px]" rowspan="2">Área ou Nº Pixels<br><span class="font-normal text-[10px] text-petrol-700">População (<span class="font-serif italic">N<sub>i</sub></span>)</span></th>';
             }
             html += '</tr>';
 
-            // Cabeçalho com nomes das classes nas colunas
             html += '<tr class="bg-slate-50 border-b border-slate-200">';
             for (let j = 0; j < J; j++) {
-                html += `<th id="colHeader_${j}" class="p-2 text-center text-xs font-semibold text-slate-700 min-w-[82px] truncate max-w-[120px]" title="${escapeHtml(state.classNames[j])}">${escapeHtml(state.classNames[j])}</th>`;
+                const cName = escapeHtml(state.classNames[j] || `Classe ${j + 1}`);
+                html += `<th id="colHeader_${j}" class="p-2 text-center text-xs font-semibold text-slate-700 min-w-[82px] truncate max-w-[120px]" title="${cName}">${cName}</th>`;
             }
             html += '</tr></thead>';
 
-            // Corpo da matriz
             html += '<tbody class="divide-y divide-slate-200/70">';
             for (let i = 0; i < J; i++) {
+                const rName = escapeHtml(state.classNames[i] || `Classe ${i + 1}`);
                 html += '<tr class="hover:bg-slate-50/50 transition-colors">';
 
                 // Nome editável da classe (Linha i)
                 html += `<td class="p-1.5 pr-2 border-r border-slate-200 bg-slate-50/40">
-                    <input type="text" value="${escapeHtml(state.classNames[i])}"
+                    <input type="text" value="${rName}"
                         oninput="updateClassName(${i}, this.value)"
                         class="w-full px-2.5 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-petrol-500 focus:border-petrol-500"
                         title="Editar nome da classe ${i + 1}" />
@@ -708,7 +781,7 @@
                 // Células n_ij
                 for (let j = 0; j < J; j++) {
                     const isDiag = i === j;
-                    const val = state.n[i][j];
+                    const val = getCellN(i, j);
                     const cellBg = isDiag
                         ? 'bg-emerald-50/80 border-emerald-300 text-emerald-950 font-bold focus:ring-emerald-500 focus:border-emerald-500'
                         : 'bg-white border-slate-200 text-slate-700 focus:ring-petrol-500 focus:border-petrol-500';
@@ -729,7 +802,7 @@
 
                 // Coluna Área / Pixels N_i (se estratificado)
                 if (isStratified) {
-                    const areaVal = state.N[i];
+                    const areaVal = getAreaN(i);
                     html += `<td class="p-1.5 bg-petrol-50/40 border-l border-petrol-100">
                         <input type="number" min="0" step="any"
                             data-area-row="${i}"
@@ -752,54 +825,235 @@
             for (let j = 0; j < J; j++) {
                 html += `<td id="colSum_${j}" class="p-2.5 text-right">0</td>`;
             }
-            html += `<td id="grandSampleSum" class="p-2.5 text-right font-bold text-slate-900 border-l border-slate-300 bg-slate-200/60">0</td>`;
+            html += '<td id="grandSampleSum" class="p-2.5 text-right font-bold text-slate-900 border-l border-slate-300 bg-slate-200/60">0</td>';
             if (isStratified) {
-                html += `<td id="grandAreaSum" class="p-2.5 text-right font-bold text-petrol-900 border-l border-petrol-200 bg-petrol-100/60">0</td>`;
+                html += '<td id="grandAreaSum" class="p-2.5 text-right font-bold text-petrol-900 border-l border-petrol-200 bg-petrol-100/60">0</td>';
             }
             html += '</tr></tfoot>';
 
             table.innerHTML = html;
         }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
         // =========================================================================
-        // HANDLERS DE EDIÇÃO EM TEMPO REAL
+        // HANDLERS DE EDIÇÃO E COLAGEM DIRETA NA TABELA
         // =========================================================================
         function updateClassName(index, newName) {
-            state.classNames[index] = newName || `Classe ${index + 1}`;
+            ensureMatrixCapacity(index + 1);
+            const clean = String(newName ?? '').trim() || `Classe ${index + 1}`;
+            state.classNames[index] = clean;
             const colHeader = document.getElementById(`colHeader_${index}`);
             if (colHeader) {
-                colHeader.textContent = state.classNames[index];
-                colHeader.title = state.classNames[index];
+                colHeader.textContent = clean;
+                colHeader.title = clean;
             }
             calculateAndRenderResults();
         }
 
         function updateCell(i, j, rawVal) {
+            ensureMatrixCapacity(Math.max(i, j) + 1);
             state.n[i][j] = parseFlexibleNumber(rawVal);
             calculateAndRenderResults();
         }
 
         function updateArea(i, rawVal) {
+            ensureMatrixCapacity(i + 1);
             state.N[i] = parseFlexibleNumber(rawVal);
             calculateAndRenderResults();
         }
 
-        // Permite colar direto do Excel clicando em uma célula da matriz!
-            // 4. Parâmetros Globais, por Classe e Troca entre Pares (Pontius & Millones 2011 + Pontius & Santacruz 2014)
-            let C = 0; // Concordância total (proporção 0..1) - Eq. 6 (2011)
+        function handleGridPaste(event, startRow, startCol) {
+            const clipboardData = event.clipboardData || window.clipboardData;
+            if (!clipboardData) return;
+            const clipboardText = clipboardData.getData('text');
+            if (!clipboardText || (!clipboardText.includes('\t') && !clipboardText.includes('\n'))) {
+                return;
+            }
+            event.preventDefault();
+
+            const rows = clipboardText
+                .replace(/\r/g, '')
+                .trim()
+                .split('\n')
+                .map(r => r.split('\t'));
+
+            const neededJ = Math.min(MAX_CLASSES, Math.max(state.J, startRow + rows.length));
+            ensureMatrixCapacity(neededJ);
+
+            if (neededJ !== state.J) {
+                state.J = neededJ;
+                const numInput = document.getElementById('numClassesInput');
+                if (numInput) numInput.value = String(neededJ);
+            }
+
+            for (let r = 0; r < rows.length; r++) {
+                const targetRow = startRow + r;
+                if (targetRow >= MAX_CLASSES) break;
+                for (let c = 0; c < rows[r].length; c++) {
+                    const targetCol = startCol + c;
+                    if (targetCol < state.J) {
+                        state.n[targetRow][targetCol] = parseFlexibleNumber(rows[r][c]);
+                    } else if (targetCol === state.J && state.mode === 'stratified') {
+                        state.N[targetRow] = parseFlexibleNumber(rows[r][c]);
+                    }
+                }
+            }
+
+            renderSampleMatrix();
+            calculateAndRenderResults();
+            showToast('Células coladas diretamente na matriz!');
+        }
+
+        function handleAreaPaste(event, startRow) {
+            const clipboardData = event.clipboardData || window.clipboardData;
+            if (!clipboardData) return;
+            const clipboardText = clipboardData.getData('text');
+            if (!clipboardText || !clipboardText.includes('\n')) return;
+            event.preventDefault();
+
+            const lines = clipboardText.replace(/\r/g, '').trim().split('\n');
+            ensureMatrixCapacity(state.J);
+
+            for (let r = 0; r < lines.length; r++) {
+                const targetRow = startRow + r;
+                if (targetRow < state.J) {
+                    const firstCol = lines[r].split('\t')[0];
+                    state.N[targetRow] = parseFlexibleNumber(firstCol);
+                }
+            }
+
+            renderSampleMatrix();
+            calculateAndRenderResults();
+            showToast('Valores de Área / Pixels colados!');
+        }
+
+        // =========================================================================
+        // CÁLCULOS MATEMÁTICOS — PONTIUS & MILLONES (2011) + PONTIUS & SANTACRUZ (2014)
+        // =========================================================================
+        function calculateAndRenderResults() {
+            const J = state.J;
+            ensureMatrixCapacity(J);
+            const isStratified = state.mode === 'stratified';
+
+            // 1. Somas amostrais das linhas, colunas e diagonal
+            const rowSampleSums = Array(J).fill(0);
+            const colSampleSums = Array(J).fill(0);
+            let totalSamplePoints = 0;
+            let totalSampleHits = 0;
+
+            for (let i = 0; i < J; i++) {
+                for (let j = 0; j < J; j++) {
+                    const val = getCellN(i, j);
+                    rowSampleSums[i] += val;
+                    colSampleSums[j] += val;
+                    totalSamplePoints += val;
+                    if (i === j) totalSampleHits += val;
+                }
+            }
+
+            let totalArea = 0;
+            for (let i = 0; i < J; i++) {
+                totalArea += getAreaN(i);
+            }
+
+            // Atualizar totais na Tabela 1 (DOM)
+            for (let i = 0; i < J; i++) {
+                const rEl = document.getElementById(`rowSum_${i}`);
+                if (rEl) rEl.textContent = fmtInt(rowSampleSums[i]);
+            }
+            for (let j = 0; j < J; j++) {
+                const cEl = document.getElementById(`colSum_${j}`);
+                if (cEl) cEl.textContent = fmtInt(colSampleSums[j]);
+            }
+            const grandSampleEl = document.getElementById('grandSampleSum');
+            if (grandSampleEl) grandSampleEl.textContent = fmtInt(totalSamplePoints);
+
+            if (isStratified) {
+                const grandAreaEl = document.getElementById('grandAreaSum');
+                if (grandAreaEl) {
+                    grandAreaEl.textContent = Number.isInteger(totalArea)
+                        ? fmtInt(totalArea)
+                        : fmtDec(totalArea, 2);
+                }
+            }
+
+            // Verificação de avisos (ex: linha com área N_i > 0 mas sem pontos amostrais)
+            const warnings = [];
+            if (isStratified) {
+                if (totalArea <= 0 && totalSamplePoints > 0) {
+                    warnings.push('Preencha a coluna "Área ou Nº Pixels (N_i)" para ponderar a matriz populacional (ou alterne para Matriz Amostral Direta).');
+                } else if (totalArea > 0) {
+                    const missingSampleClasses = [];
+                    for (let i = 0; i < J; i++) {
+                        if (getAreaN(i) > 0 && rowSampleSums[i] === 0) {
+                            missingSampleClasses.push(state.classNames[i] || `Classe ${i + 1}`);
+                        }
+                    }
+                    if (missingSampleClasses.length > 0) {
+                        warnings.push(`As seguintes classes possuem Área/Pixels > 0, mas nenhum ponto amostral na linha: ${missingSampleClasses.join(', ')}. A soma populacional ficará menor que 100% até preenchê-las.`);
+                    }
+                }
+            }
+
+            const warningBanner = document.getElementById('warningBanner');
+            const warningText = document.getElementById('warningText');
+            if (warningBanner && warningText) {
+                if (warnings.length > 0) {
+                    warningBanner.classList.remove('hidden');
+                    warningText.textContent = warnings.join(' ');
+                } else {
+                    warningBanner.classList.add('hidden');
+                }
+            }
+
+            // 2. Construção da Matriz Populacional Estimada p_ij (Tabela 2, Equação 1 de 2011)
+            const p = Array.from({ length: J }, () => Array(J).fill(0));
+            let validCalculation = false;
+
+            if (isStratified) {
+                if (totalArea > 0 && totalSamplePoints > 0) {
+                    validCalculation = true;
+                    for (let i = 0; i < J; i++) {
+                        const area_i = getAreaN(i);
+                        if (rowSampleSums[i] > 0 && area_i > 0) {
+                            const weight_i = area_i / totalArea;
+                            for (let j = 0; j < J; j++) {
+                                p[i][j] = (getCellN(i, j) / rowSampleSums[i]) * weight_i;
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (totalSamplePoints > 0) {
+                    validCalculation = true;
+                    for (let i = 0; i < J; i++) {
+                        for (let j = 0; j < J; j++) {
+                            p[i][j] = getCellN(i, j) / totalSamplePoints;
+                        }
+                    }
+                }
+            }
+
+            // 3. Totais marginais populacionais
+            // pRow[g] = p_{g+} (mapa classificado c) | pCol[g] = p_{+g} (referência r)
+            const pRow = Array(J).fill(0);
+            const pCol = Array(J).fill(0);
+            let pTotalSum = 0;
+
+            for (let i = 0; i < J; i++) {
+                for (let j = 0; j < J; j++) {
+                    pRow[i] += p[i][j];
+                    pCol[j] += p[i][j];
+                    pTotalSum += p[i][j];
+                }
+            }
+
+            // 4. Parâmetros Globais, por Classe e Troca entre Pares (2011 + 2014)
+            let C = 0;
             let sum_qg = 0;
             let sum_ag = 0;
             let sum_eg = 0;
             let sum_sg = 0;
-            let E_chance = 0; // Concordância esperada ao acaso - Eq. 8 e 9 (2011)
+            let E_chance = 0;
 
             // Matriz triangular de Troca entre Pares eps[i][j] (Eq. 3 de 2014, apenas i > j)
             const eps = Array.from({ length: J }, () => Array(J).fill(0));
@@ -813,8 +1067,8 @@
                         rankedPairs.push({
                             i,
                             j,
-                            classI: state.classNames[i],
-                            classJ: state.classNames[j],
+                            classI: state.classNames[i] || `Classe ${i + 1}`,
+                            classJ: state.classNames[j] || `Classe ${j + 1}`,
                             eps_pct: pairExch * 100
                         });
                     }
@@ -826,28 +1080,14 @@
 
             for (let g = 0; g < J; g++) {
                 const p_gg = p[g][g];
-                const p_plus_g = pCol[g]; // Referência r (coluna g)
-                const p_g_plus = pRow[g]; // Classificado c (linha g)
+                const p_plus_g = pCol[g]; // Referência r
+                const p_g_plus = pRow[g]; // Classificado c
 
                 C += p_gg;
-
-                // Eq. 1 (2014): Diferença total da categoria g
-                const d_g = Math.max(0, (p_plus_g + p_g_plus) - 2 * p_gg);
 
                 // Eq. 2 (2011 & 2014): Discordância de quantidade da categoria g
                 const q_g = Math.abs(p_plus_g - p_g_plus);
                 sum_qg += q_g;
-
-                // Direção do viés de quantidade (Figura 6 de Pontius & Santacruz, 2014)
-                let biasLabel = 'c = r';
-                let biasDesc = 'Equilibrado';
-                if (p_g_plus - p_plus_g > 1e-9) {
-                    biasLabel = 'c > r';
-                    biasDesc = 'Superestimado no mapa';
-                } else if (p_plus_g - p_g_plus > 1e-9) {
-                    biasLabel = 'c < r';
-                    biasDesc = 'Subestimado no mapa';
-                }
 
                 // Eq. 4 (2011): Discordância de alocação da categoria g
                 const omissionProp_g = Math.max(0, p_plus_g - p_gg);
@@ -855,19 +1095,33 @@
                 const a_g = 2 * Math.min(omissionProp_g, inclusionProp_g);
                 sum_ag += a_g;
 
-                // Eq. 4 (2014): Componente de Troca (Exchange) da categoria g
+                // Eq. 1 (2014): Diferença total da categoria g: d_g = q_g + a_g = (p_{+g} + p_{g+} - 2*p_{gg})
+                const d_g = q_g + a_g;
+
+                // Eq. 4 (2014): Troca (Exchange) da categoria g
                 let minSum_g = 0;
                 for (let i = 0; i < J; i++) {
                     minSum_g += Math.min(p[i][g], p[g][i]);
                 }
-                const e_g = Math.max(0, 2 * (minSum_g - p_gg));
+                const e_g = Math.min(a_g, Math.max(0, 2 * (minSum_g - p_gg)));
                 sum_eg += e_g;
 
-                // Eq. 5 (2014): Componente de Deslocamento (Shift) da categoria g
-                const s_g = Math.max(0, d_g - q_g - e_g);
+                // Eq. 5 (2014): Deslocamento (Shift) da categoria g: s_g = d_g - q_g - e_g = a_g - e_g
+                const s_g = Math.max(0, a_g - e_g);
                 sum_sg += s_g;
 
-                // Eq. 8 (2011): Concordância esperada ao acaso para categoria g
+                // Direção do viés de quantidade (Figura 6 de Pontius & Santacruz, 2014)
+                let biasLabel = 'c = r';
+                let biasDesc = 'Quantidade equilibrada entre mapa e referência';
+                if (p_g_plus - p_plus_g > 1e-9) {
+                    biasLabel = 'c > r';
+                    biasDesc = 'Superestimado no mapa classificado';
+                } else if (p_plus_g - p_g_plus > 1e-9) {
+                    biasLabel = 'c < r';
+                    biasDesc = 'Subestimado no mapa classificado';
+                }
+
+                // Eq. 8 (2011): Concordância esperada ao acaso
                 E_chance += p_plus_g * p_g_plus;
 
                 // Métricas por classe sobre p_ij (%)
@@ -877,7 +1131,7 @@
                 const inclusion = p_g_plus > 0 ? (1 - (p_gg / p_g_plus)) * 100 : null;
 
                 classMetrics.push({
-                    name: state.classNames[g],
+                    name: state.classNames[g] || `Classe ${g + 1}`,
                     omission,
                     inclusion,
                     producer,
@@ -892,7 +1146,7 @@
                 });
             }
 
-            // Componentes Globais (Eqs. 3 e 5 de 2011; Eqs. 6 a 9 de 2014)
+            // Componentes Globais
             const Q = sum_qg / 2;
             const A = sum_ag / 2;
             const Exch = sum_eg / 2;
@@ -907,7 +1161,6 @@
                 kappa = 1.0;
             }
 
-            // Salvar resultados no estado para exportação
             state.lastResults = {
                 validCalculation,
                 totalSamplePoints,
@@ -928,96 +1181,99 @@
                 classMetrics
             };
 
-            // 5. Renderizar Resumo Global na UI
-            document.getElementById('resTotalPoints').textContent = fmtInt(totalSamplePoints);
-            document.getElementById('resTotalHits').textContent = fmtInt(totalSampleHits);
-            document.getElementById('resKappa').textContent = validCalculation && kappa !== null ? fmtDec(kappa, 3) : '—';
-            document.getElementById('resOverallAgreement').textContent = validCalculation ? fmtDec(C * 100, 3) : '0,000';
-            document.getElementById('resQuantityDis').textContent = validCalculation ? fmtDec(Q * 100, 3) : '0,000';
-            document.getElementById('resAllocationDis').textContent = validCalculation ? fmtDec(A * 100, 3) : '0,000';
-            document.getElementById('resExchangeDis').textContent = validCalculation ? fmtDec(Exch * 100, 3) : '0,000';
-            document.getElementById('resShiftDis').textContent = validCalculation ? fmtDec(Shift * 100, 3) : '0,000';
-            document.getElementById('resTotalDisLabel').textContent = `Discordância Total (D): ${validCalculation ? fmtDec(D * 100, 3) : '0,000'}%`;
+            // 5. Renderizar Resumo Global na UI (com checagem segura de elementos)
+            const setTxt = (id, txt) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = txt;
+            };
 
-            // Atualizar Barras Empilhadas Globais (C + Q + E + S = 100%)
+            setTxt('resTotalPoints', fmtInt(totalSamplePoints));
+            setTxt('resTotalHits', fmtInt(totalSampleHits));
+            setTxt('resKappa', validCalculation && kappa !== null ? fmtDec(kappa, 3) : '—');
+            setTxt('resOverallAgreement', validCalculation ? fmtDec(C * 100, 3) : '0,000');
+            setTxt('resQuantityDis', validCalculation ? fmtDec(Q * 100, 3) : '0,000');
+            setTxt('resAllocationDis', validCalculation ? fmtDec(A * 100, 3) : '0,000');
+            setTxt('resExchangeDis', validCalculation ? fmtDec(Exch * 100, 3) : '0,000');
+            setTxt('resShiftDis', validCalculation ? fmtDec(Shift * 100, 3) : '0,000');
+            setTxt('resTotalDisLabel', `Discordância Total (D): ${validCalculation ? fmtDec(D * 100, 3) : '0,000'}%`);
+
+            // Barras Empilhadas Globais (C + Q + E + S = 100%)
             const cPct = validCalculation ? Math.max(0, Math.min(100, C * 100)) : 0;
             const qPct = validCalculation ? Math.max(0, Math.min(100, Q * 100)) : 0;
             const ePct = validCalculation ? Math.max(0, Math.min(100, Exch * 100)) : 0;
             const sPct = validCalculation ? Math.max(0, Math.min(100, Shift * 100)) : 0;
 
-            const barC = document.getElementById('barAgreement');
-            const barQ = document.getElementById('barQuantity');
-            const barE = document.getElementById('barExchange');
-            const barS = document.getElementById('barShift');
+            const updateBar = (id, pct, minLabelPct) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.width = `${pct}%`;
+                el.textContent = pct >= minLabelPct ? `${fmtDec(pct, 1)}%` : '';
+            };
 
-            barC.style.width = `${cPct}%`;
-            barQ.style.width = `${qPct}%`;
-            barE.style.width = `${ePct}%`;
-            barS.style.width = `${sPct}%`;
+            updateBar('barAgreement', cPct, 10);
+            updateBar('barQuantity', qPct, 8);
+            updateBar('barExchange', ePct, 8);
+            updateBar('barShift', sPct, 8);
 
-            barC.textContent = cPct >= 10 ? `${fmtDec(cPct, 1)}%` : '';
-            barQ.textContent = qPct >= 8 ? `${fmtDec(qPct, 1)}%` : '';
-            barE.textContent = ePct >= 8 ? `${fmtDec(ePct, 1)}%` : '';
-            barS.textContent = sPct >= 8 ? `${fmtDec(sPct, 1)}%` : '';
-
-            // Barra secundária: proporção entre Q, E e S dentro do erro total D (Figura 5 de 2014)
+            // Barra secundária: proporção entre Q, E e S dentro do erro total D
             const barOnlyQ = document.getElementById('barOnlyQ');
             const barOnlyE = document.getElementById('barOnlyE');
             const barOnlyS = document.getElementById('barOnlyS');
-            const disRatioText = document.getElementById('disRatioText');
 
             if (validCalculation && D > 1e-9) {
                 const qShare = (Q / D) * 100;
                 const eShare = (Exch / D) * 100;
                 const sShare = (Shift / D) * 100;
-                barOnlyQ.style.width = `${qShare}%`;
-                barOnlyE.style.width = `${eShare}%`;
-                barOnlyS.style.width = `${sShare}%`;
-                disRatioText.textContent = `${fmtDec(qShare, 1)}% Quant. | ${fmtDec(eShare, 1)}% Troca | ${fmtDec(sShare, 1)}% Desloc.`;
+                if (barOnlyQ) barOnlyQ.style.width = `${qShare}%`;
+                if (barOnlyE) barOnlyE.style.width = `${eShare}%`;
+                if (barOnlyS) barOnlyS.style.width = `${sShare}%`;
+                setTxt('disRatioText', `${fmtDec(qShare, 1)}% Quant. | ${fmtDec(eShare, 1)}% Troca | ${fmtDec(sShare, 1)}% Desloc.`);
             } else {
-                barOnlyQ.style.width = '0%';
-                barOnlyE.style.width = '0%';
-                barOnlyS.style.width = '0%';
-                disRatioText.textContent = 'Sem discordância registrada';
+                if (barOnlyQ) barOnlyQ.style.width = '0%';
+                if (barOnlyE) barOnlyE.style.width = '0%';
+                if (barOnlyS) barOnlyS.style.width = '0%';
+                setTxt('disRatioText', 'Sem discordância registrada');
             }
 
             // 6. Renderizar Tabela de Métricas por Classe + Mini Barra Figura 6 (2014)
-            const maxDg = Math.max(...classMetrics.map(m => m.d_g_pct), 1e-6);
             const tbody = document.getElementById('classMetricsBody');
-            let rowsHtml = '';
-            for (let g = 0; g < J; g++) {
-                const m = classMetrics[g];
-                const badgeClass = m.biasLabel === 'c > r'
-                    ? 'bg-amber-100 text-amber-800 border-amber-200'
-                    : (m.biasLabel === 'c < r' ? 'bg-sky-100 text-sky-800 border-sky-200' : 'bg-slate-100 text-slate-600 border-slate-200');
+            if (tbody) {
+                const maxDg = Math.max(...classMetrics.map(m => m.d_g_pct), 1e-6);
+                let rowsHtml = '';
+                for (let g = 0; g < J; g++) {
+                    const m = classMetrics[g];
+                    const badgeClass = m.biasLabel === 'c > r'
+                        ? 'bg-amber-100 text-amber-800 border-amber-200'
+                        : (m.biasLabel === 'c < r' ? 'bg-sky-100 text-sky-800 border-sky-200' : 'bg-slate-100 text-slate-600 border-slate-200');
 
-                const qW = validCalculation ? (m.q_g_pct / maxDg) * 100 : 0;
-                const eW = validCalculation ? (m.e_g_pct / maxDg) * 100 : 0;
-                const sW = validCalculation ? (m.s_g_pct / maxDg) * 100 : 0;
+                    const qW = validCalculation ? (m.q_g_pct / maxDg) * 100 : 0;
+                    const eW = validCalculation ? (m.e_g_pct / maxDg) * 100 : 0;
+                    const sW = validCalculation ? (m.s_g_pct / maxDg) * 100 : 0;
 
-                rowsHtml += `<tr class="hover:bg-slate-50 transition-colors">
-                    <td class="py-2.5 px-2.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(m.name)}</td>
-                    <td class="py-2.5 px-2 text-right text-rose-700 font-medium">${validCalculation ? fmtPct(m.omission, 2) : '—'}</td>
-                    <td class="py-2.5 px-2 text-right text-amber-700 font-medium">${validCalculation ? fmtPct(m.inclusion, 2) : '—'}</td>
-                    <td class="py-2.5 px-2 text-right text-emerald-700 font-semibold">${validCalculation ? fmtPct(m.producer, 2) : '—'}</td>
-                    <td class="py-2.5 px-2 text-right text-petrol-700 font-semibold">${validCalculation ? fmtPct(m.user, 2) : '—'}</td>
-                    <td class="py-2.5 px-2 text-right text-slate-700 border-l border-slate-100 whitespace-nowrap">
-                        <span>${validCalculation ? fmtPct(m.q_g_pct, 2) : '—'}</span>
-                        ${validCalculation ? `<span class="ml-1 inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border ${badgeClass}" title="${m.biasDesc}">${escapeHtml(m.biasLabel)}</span>` : ''}
-                    </td>
-                    <td class="py-2.5 px-2 text-right text-slate-600">${validCalculation ? fmtPct(m.a_g_pct, 2) : '—'}</td>
-                    <td class="py-2.5 px-2 text-right text-rose-700 font-medium">${validCalculation ? fmtPct(m.e_g_pct, 2) : '—'}</td>
-                    <td class="py-2.5 px-2 text-right text-violet-700 font-medium">${validCalculation ? fmtPct(m.s_g_pct, 2) : '—'}</td>
-                    <td class="py-2.5 px-2.5">
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex" title="Erro da classe (${fmtPct(m.d_g_pct, 2)}): Quantidade ${fmtPct(m.q_g_pct, 2)} | Troca ${fmtPct(m.e_g_pct, 2)} | Deslocamento ${fmtPct(m.s_g_pct, 2)}">
-                            <div class="bg-amber-500 h-full" style="width:${qW}%"></div>
-                            <div class="bg-rose-500 h-full" style="width:${eW}%"></div>
-                            <div class="bg-violet-500 h-full" style="width:${sW}%"></div>
-                        </div>
-                    </td>
-                </tr>`;
+                    rowsHtml += `<tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-2.5 px-2.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(m.name)}</td>
+                        <td class="py-2.5 px-2 text-right text-rose-700 font-medium">${validCalculation ? fmtPct(m.omission, 2) : '—'}</td>
+                        <td class="py-2.5 px-2 text-right text-amber-700 font-medium">${validCalculation ? fmtPct(m.inclusion, 2) : '—'}</td>
+                        <td class="py-2.5 px-2 text-right text-emerald-700 font-semibold">${validCalculation ? fmtPct(m.producer, 2) : '—'}</td>
+                        <td class="py-2.5 px-2 text-right text-petrol-700 font-semibold">${validCalculation ? fmtPct(m.user, 2) : '—'}</td>
+                        <td class="py-2.5 px-2 text-right text-slate-700 border-l border-slate-100 whitespace-nowrap">
+                            <span>${validCalculation ? fmtPct(m.q_g_pct, 2) : '—'}</span>
+                            ${validCalculation ? `<span class="ml-1 inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border ${badgeClass}" title="${escapeHtml(m.biasDesc)}">${escapeHtml(m.biasLabel)}</span>` : ''}
+                        </td>
+                        <td class="py-2.5 px-2 text-right text-slate-600">${validCalculation ? fmtPct(m.a_g_pct, 2) : '—'}</td>
+                        <td class="py-2.5 px-2 text-right text-rose-700 font-medium">${validCalculation ? fmtPct(m.e_g_pct, 2) : '—'}</td>
+                        <td class="py-2.5 px-2 text-right text-violet-700 font-medium">${validCalculation ? fmtPct(m.s_g_pct, 2) : '—'}</td>
+                        <td class="py-2.5 px-2.5">
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex" title="Erro da classe (${fmtPct(m.d_g_pct, 2)}): Quantidade ${fmtPct(m.q_g_pct, 2)} | Troca ${fmtPct(m.e_g_pct, 2)} | Deslocamento ${fmtPct(m.s_g_pct, 2)}">
+                                <div class="bg-amber-500 h-full" style="width:${qW}%"></div>
+                                <div class="bg-rose-500 h-full" style="width:${eW}%"></div>
+                                <div class="bg-violet-500 h-full" style="width:${sW}%"></div>
+                            </div>
+                        </td>
+                    </tr>`;
+                }
+                tbody.innerHTML = rowsHtml;
             }
-            tbody.innerHTML = rowsHtml;
 
             // 7. Renderizar Matriz Triangular de Troca entre Pares (Tabela 4 de 2014)
             renderPairwiseExchangeTable(eps, rankedPairs, validCalculation);
@@ -1033,6 +1289,7 @@
             const J = state.J;
             const insightBox = document.getElementById('pairwiseInsightBox');
             const table = document.getElementById('pairwiseMatrixTable');
+            if (!insightBox || !table) return;
 
             if (!valid) {
                 insightBox.innerHTML = '<span class="text-slate-500">Preencha a matriz amostral e a área/pixels para visualizar as trocas recíprocas entre pares de classes.</span>';
@@ -1050,7 +1307,7 @@
 
                 insightBox.innerHTML = `
                     <div class="space-y-1.5">
-                        <p class="font-semibold text-rose-950">Diagnóstico de Confusão Recíproca (Seção 4, Pontius & Santacruz, 2014):</p>
+                        <p class="font-semibold text-rose-950">Diagnóstico de Confusão Recíproca (Seção 4, Pontius &amp; Santacruz, 2014):</p>
                         <p>O par <strong>${escapeHtml(top.classI)} ↔ ${escapeHtml(top.classJ)}</strong> responde pela maior troca mútua (<strong>${fmtPct(top.eps_pct, 2)}</strong> da área total de estudo). Se essas duas classes fossem agrupadas em uma única classe temática, <strong>${fmtPct(top.eps_pct, 2)}</strong> do erro global do mapa desapareceria.</p>
                         <div class="flex flex-wrap gap-1.5 pt-1">${topList}</div>
                         ${J === 2 ? '<p class="text-[11px] text-slate-500 pt-1">Nota: Com apenas J = 2 classes, toda discordância de alocação é Troca (Exchange) e o Deslocamento (Shift) é matematicamente 0%.</p>' : ''}
@@ -1058,7 +1315,6 @@
                 `;
             }
 
-            // Valor máximo para intensidade de cor (heatmap suave)
             let maxEps = 0;
             for (let i = 1; i < J; i++) {
                 for (let j = 0; j < i; j++) {
@@ -1066,17 +1322,16 @@
                 }
             }
 
-            // Tabela triangular inferior igual à Tabela 4 do artigo (Linhas: i = 1..J-1, Colunas: j = 0..J-2)
             let html = '<thead><tr class="bg-slate-100 border-b border-slate-200 text-slate-600">';
             html += '<th class="p-2 text-left font-semibold border-r border-slate-200">Par de Classes (<span class="font-serif italic">i &gt; j</span>)</th>';
             for (let j = 0; j < J - 1; j++) {
-                html += `<th class="p-2 text-right font-semibold">${escapeHtml(state.classNames[j])}</th>`;
+                html += `<th class="p-2 text-right font-semibold">${escapeHtml(state.classNames[j] || `Classe ${j + 1}`)}</th>`;
             }
             html += '</tr></thead><tbody class="divide-y divide-slate-100">';
 
             for (let i = 1; i < J; i++) {
                 html += '<tr class="hover:bg-slate-50/60">';
-                html += `<td class="p-2 font-semibold text-slate-800 border-r border-slate-200 bg-slate-50/50">${escapeHtml(state.classNames[i])}</td>`;
+                html += `<td class="p-2 font-semibold text-slate-800 border-r border-slate-200 bg-slate-50/50">${escapeHtml(state.classNames[i] || `Classe ${i + 1}`)}</td>`;
                 for (let j = 0; j < J - 1; j++) {
                     if (j < i) {
                         const valPct = eps[i][j] * 100;
@@ -1098,14 +1353,13 @@
             table.innerHTML = html;
         }
 
-        function updateTSVPreview() {
-            const box = document.getElementById('tsvPreviewBox');
-            if (box) box.textContent = buildFormattedTSV();
-        }
-
         function renderPopulationMatrixTable(p, pRow, pCol, pTotalSum, valid) {
+            const table = document.getElementById('popMatrixTable');
+            if (!table) return;
+
             const J = state.J;
-            const asPct = document.getElementById('popAsPercent').checked;
+            const popCheck = document.getElementById('popAsPercent');
+            const asPct = popCheck ? popCheck.checked : false;
             const mult = asPct ? 100 : 1;
             const dec = asPct ? 2 : 4;
             const suffix = asPct ? '%' : '';
@@ -1115,14 +1369,14 @@
             let html = '<thead><tr class="bg-slate-100 border-b border-slate-200 text-slate-600">';
             html += '<th class="p-2 text-left font-semibold border-r border-slate-200">Classificado \\ Referência</th>';
             for (let j = 0; j < J; j++) {
-                html += `<th class="p-2 text-right font-semibold">${escapeHtml(state.classNames[j])}</th>`;
+                html += `<th class="p-2 text-right font-semibold">${escapeHtml(state.classNames[j] || `Classe ${j + 1}`)}</th>`;
             }
             html += '<th class="p-2 text-right font-bold bg-petrol-50 text-petrol-900 border-l border-slate-200">Total Mapa (<span class="font-serif italic">p<sub>i+</sub></span>)</th>';
             html += '</tr></thead><tbody class="divide-y divide-slate-100">';
 
             for (let i = 0; i < J; i++) {
                 html += '<tr class="hover:bg-slate-50">';
-                html += `<td class="p-2 font-semibold text-slate-800 border-r border-slate-200 bg-slate-50/50">${escapeHtml(state.classNames[i])}</td>`;
+                html += `<td class="p-2 font-semibold text-slate-800 border-r border-slate-200 bg-slate-50/50">${escapeHtml(state.classNames[i] || `Classe ${i + 1}`)}</td>`;
                 for (let j = 0; j < J; j++) {
                     const isDiag = i === j;
                     html += `<td class="p-2 text-right ${isDiag ? 'bg-emerald-50 font-bold text-emerald-800' : 'text-slate-600'}">${fmtCell(p[i][j])}</td>`;
@@ -1139,18 +1393,18 @@
             html += `<td class="p-2 text-right font-bold bg-petrol-100 text-petrol-950 border-l border-slate-300">${fmtCell(pTotalSum)}</td>`;
             html += '</tr></tfoot>';
 
-            document.getElementById('popMatrixTable').innerHTML = html;
+            table.innerHTML = html;
         }
 
         // =========================================================================
-        // GERAÇÃO DO TEXTO FORMATADO (LAYOUT EXATO DO USUÁRIO + EXTENSÃO 2014 OPCIONAL) & EXPORTAÇÃO CSV
+        // GERAÇÃO DO TEXTO FORMATADO (LAYOUT EXATO DO USUÁRIO) & EXPORTAÇÃO CSV
         // =========================================================================
         function buildFormattedTSV() {
             const r = state.lastResults;
             if (!r) return '';
 
             const include2014El = document.getElementById('include2014InTSV');
-            const include2014 = include2014El ? include2014El.checked : true;
+            const include2014 = include2014El ? include2014El.checked : false;
 
             const lines = [];
             lines.push(`Pontos de referência\t${Math.round(r.totalSamplePoints)}`);
@@ -1191,13 +1445,13 @@
 
             if (include2014 && state.J >= 2) {
                 lines.push('');
-                lines.push(`Troca Recíproca entre Pares (Exchange % - Tabela 4, Pontius & Santacruz, 2014)`);
+                lines.push('Troca Recíproca entre Pares (Exchange % - Tabela 4, Pontius & Santacruz, 2014)');
                 const pairHeader = ['Classe'];
-                for (let j = 0; j < state.J - 1; j++) pairHeader.push(state.classNames[j]);
+                for (let j = 0; j < state.J - 1; j++) pairHeader.push(state.classNames[j] || `Classe ${j + 1}`);
                 lines.push(pairHeader.join('\t'));
 
                 for (let i = 1; i < state.J; i++) {
-                    const row = [state.classNames[i]];
+                    const row = [state.classNames[i] || `Classe ${i + 1}`];
                     for (let j = 0; j < state.J - 1; j++) {
                         if (j < i) {
                             row.push(r.validCalculation ? fmtPct(r.eps[i][j] * 100, 2) : '—');
@@ -1212,9 +1466,13 @@
             return lines.join('\n');
         }
 
+        function updateTSVPreview() {
+            const box = document.getElementById('tsvPreviewBox');
+            if (box) box.textContent = buildFormattedTSV();
+        }
+
         function copyResultsToExcel() {
             const tsv = buildFormattedTSV();
-            // Uso de textarea + execCommand('copy') para máxima compatibilidade (inclusive em iframes)
             const tempArea = document.createElement('textarea');
             tempArea.value = tsv;
             tempArea.style.position = 'fixed';
@@ -1237,11 +1495,10 @@
             const r = state.lastResults;
             if (!r) return;
 
-            // Ponto-e-vírgula (;) é o separador CSV nativo para Excel em Português (pt-BR)
             const sep = ';';
             const lines = [];
 
-            lines.push(`"Resumo Global de Acurácia (Pontius & Millones, 2011; Pontius & Santacruz, 2014)"`);
+            lines.push('"Resumo Global de Acurácia (Pontius & Millones, 2011; Pontius & Santacruz, 2014)"');
             lines.push(`"Pontos de referência"${sep}${Math.round(r.totalSamplePoints)}`);
             lines.push(`"Número de acertos"${sep}${Math.round(r.totalSampleHits)}`);
             lines.push(`"Coeficiente de concordância Kappa"${sep}"${r.validCalculation && r.kappa !== null ? fmtDec(r.kappa, 3) : ''}"`);
@@ -1270,34 +1527,37 @@
             }
 
             lines.push('');
-            lines.push(`"Troca Recíproca entre Pares - Exchange (% da área de estudo, Tabela 4 de Pontius & Santacruz, 2014)"`);
-            const pairHeader = [`"Par de Classes"`];
-            for (let j = 0; j < state.J - 1; j++) pairHeader.push(`"${state.classNames[j].replace(/"/g, '""')}"`);
+            lines.push('"Troca Recíproca entre Pares - Exchange (% da área de estudo, Tabela 4 de Pontius & Santacruz, 2014)"');
+            const pairHeader = ['"Par de Classes"'];
+            for (let j = 0; j < state.J - 1; j++) {
+                pairHeader.push(`"${(state.classNames[j] || `Classe ${j + 1}`).replace(/"/g, '""')}"`);
+            }
             lines.push(pairHeader.join(sep));
 
             for (let i = 1; i < state.J; i++) {
-                const pRowCsv = [`"${state.classNames[i].replace(/"/g, '""')}"`];
+                const pRowCsv = [`"${(state.classNames[i] || `Classe ${i + 1}`).replace(/"/g, '""')}"`];
                 for (let j = 0; j < state.J - 1; j++) {
-                    pRowCsv.push(j < i && r.validCalculation ? `"${fmtPct(r.eps[i][j] * 100, 2)}"` : `""`);
+                    pRowCsv.push(j < i && r.validCalculation ? `"${fmtPct(r.eps[i][j] * 100, 2)}"` : '""');
                 }
                 lines.push(pRowCsv.join(sep));
             }
 
             lines.push('');
-            lines.push(`"Matriz de Confusão Amostral (n_ij)"`);
-            const headerRow = [`"Classificado \\ Referência"`];
-            for (let j = 0; j < state.J; j++) headerRow.push(`"${state.classNames[j].replace(/"/g, '""')}"`);
-            if (state.mode === 'stratified') headerRow.push(`"Área / Pixels (N_i)"`);
+            lines.push('"Matriz de Confusão Amostral (n_ij)"');
+            const headerRow = ['"Classificado \\ Referência"'];
+            for (let j = 0; j < state.J; j++) {
+                headerRow.push(`"${(state.classNames[j] || `Classe ${j + 1}`).replace(/"/g, '""')}"`);
+            }
+            if (state.mode === 'stratified') headerRow.push('"Área / Pixels (N_i)"');
             lines.push(headerRow.join(sep));
 
             for (let i = 0; i < state.J; i++) {
-                const row = [`"${state.classNames[i].replace(/"/g, '""')}"`];
-                for (let j = 0; j < state.J; j++) row.push(state.n[i][j]);
-                if (state.mode === 'stratified') row.push(state.N[i]);
+                const row = [`"${(state.classNames[i] || `Classe ${i + 1}`).replace(/"/g, '""')}"`];
+                for (let j = 0; j < state.J; j++) row.push(getCellN(i, j));
+                if (state.mode === 'stratified') row.push(getAreaN(i));
                 lines.push(row.join(sep));
             }
 
-            // BOM UTF-8 (\uFEFF) para acentuação abrir perfeitamente no Microsoft Excel
             const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -1315,19 +1575,28 @@
         // MODAL COLAR DO EXCEL & UTILITÁRIOS (EXEMPLO DE TESTE E LIMPAR)
         // =========================================================================
         function openPasteModal() {
-            document.getElementById('pasteModal').classList.remove('hidden');
-            document.getElementById('pasteModal').classList.add('flex');
-            setTimeout(() => document.getElementById('pasteTextarea').focus(), 50);
+            const modal = document.getElementById('pasteModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                const ta = document.getElementById('pasteTextarea');
+                if (ta) ta.focus();
+            }, 50);
         }
 
         function closePasteModal() {
-            document.getElementById('pasteModal').classList.add('hidden');
-            document.getElementById('pasteModal').classList.remove('flex');
+            const modal = document.getElementById('pasteModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function applyPastedData() {
-            const raw = document.getElementById('pasteTextarea').value;
-            const hasHeaders = document.getElementById('pasteHasHeaders').checked;
+            const ta = document.getElementById('pasteTextarea');
+            const headersCheck = document.getElementById('pasteHasHeaders');
+            const raw = ta ? ta.value : '';
+            const hasHeaders = headersCheck ? headersCheck.checked : false;
 
             if (!raw || !raw.trim()) {
                 showToast('Cole os dados da planilha antes de importar.', 'error');
@@ -1350,15 +1619,16 @@
             }
 
             const numRows = parsedGrid.length - startRowIdx;
-            if (numRows < 2 || numRows > 40) {
-                showToast('A matriz colada deve ter entre 2 e 40 linhas de classes.', 'error');
+            if (numRows < MIN_CLASSES || numRows > MAX_CLASSES) {
+                showToast(`A matriz colada deve ter entre ${MIN_CLASSES} e ${MAX_CLASSES} linhas de classes.`, 'error');
                 return;
             }
 
+            ensureMatrixCapacity(numRows);
             state.J = numRows;
-            document.getElementById('numClassesInput').value = numRows;
+            const numInput = document.getElementById('numClassesInput');
+            if (numInput) numInput.value = String(numRows);
 
-            // Se tiver cabeçalhos, extrai nomes das classes da primeira coluna
             if (hasHeaders) {
                 for (let r = 0; r < numRows; r++) {
                     const label = parsedGrid[r + startRowIdx][0];
@@ -1375,7 +1645,6 @@
                     state.n[r][c] = c < availableCols ? parseFlexibleNumber(rowCells[c + startColIdx]) : 0;
                 }
 
-                // Se o usuário colou J + 1 colunas numéricas, a coluna extra é N_i (Área / Pixels)
                 if (availableCols >= numRows + 1) {
                     state.N[r] = parseFlexibleNumber(rowCells[numRows + startColIdx]);
                     detectedAreaColumn = true;
@@ -1383,20 +1652,23 @@
             }
 
             if (detectedAreaColumn && state.mode !== 'stratified') {
+                const stratRadio = document.querySelector('input[name="weightingMode"][value="stratified"]');
+                if (stratRadio) stratRadio.checked = true;
                 setWeightingMode('stratified');
-                document.querySelector('input[name="weightingMode"][value="stratified"]').checked = true;
+            } else {
+                renderSampleMatrix();
+                calculateAndRenderResults();
             }
 
-            renderSampleMatrix();
-            calculateAndRenderResults();
             closePasteModal();
-            document.getElementById('pasteTextarea').value = '';
+            if (ta) ta.value = '';
             showToast(detectedAreaColumn
                 ? `Matriz ${numRows}×${numRows} + coluna de Área/Pixels importadas!`
                 : `Matriz ${numRows}×${numRows} importada com sucesso!`);
         }
 
         function clearMatrix() {
+            ensureMatrixCapacity(state.J);
             for (let i = 0; i < state.J; i++) {
                 state.N[i] = 0;
                 for (let j = 0; j < state.J; j++) {
@@ -1408,24 +1680,23 @@
             showToast('Matriz zerada.', 'info');
         }
 
-        // Exemplo realista de 5 classes (1242 pontos de referência, 938 acertos, estratificado por área)
         function loadExampleData() {
+            ensureMatrixCapacity(5);
             state.J = 5;
-            document.getElementById('numClassesInput').value = 5;
+            const numInput = document.getElementById('numClassesInput');
+            if (numInput) numInput.value = '5';
 
             const names = ['Classe 1', 'Classe 2', 'Classe 3', 'Classe 4', 'Classe 5'];
             for (let i = 0; i < 5; i++) state.classNames[i] = names[i];
 
-            // Matriz amostral com 1242 pontos de referência e 938 acertos na diagonal principal
             const sampleN = [
-                [312,  52,  19,  10,  16], // 409 pontos
-                [  8, 179,  24,  11,  15], // 237 pontos
-                [  3,  18,  46,   5,   4], //  76 pontos
-                [  9,  38,  16, 231,   6], // 300 pontos
-                [  4,  26,  14,   6, 170]  // 220 pontos
+                [312,  52,  19,  10,  16],
+                [  8, 179,  24,  11,  15],
+                [  3,  18,  46,   5,   4],
+                [  9,  38,  16, 231,   6],
+                [  4,  26,  14,   6, 170]
             ];
 
-            // Área / Número de Pixels (N_i) de cada classe no mapa classificado
             const areas = [415000, 195000, 48000, 285000, 165000];
 
             for (let i = 0; i < 5; i++) {
@@ -1435,14 +1706,34 @@
                 }
             }
 
+            const stratRadio = document.querySelector('input[name="weightingMode"][value="stratified"]');
+            if (stratRadio) stratRadio.checked = true;
             setWeightingMode('stratified');
-            document.querySelector('input[name="weightingMode"][value="stratified"]').checked = true;
             showToast('Exemplo de teste de 5 classes carregado!');
         }
 
-        // =========================================================================
-        // INICIALIZAÇÃO
-        // =========================================================================
+        // Expor funções explicitamente no escopo global (window)
+        window.changeClassCount = changeClassCount;
+        window.handleClassCountTyping = handleClassCountTyping;
+        window.setClassCount = setClassCount;
+        window.setWeightingMode = setWeightingMode;
+        window.switchResultTab = switchResultTab;
+        window.updateClassName = updateClassName;
+        window.updateCell = updateCell;
+        window.updateArea = updateArea;
+        window.handleGridPaste = handleGridPaste;
+        window.handleAreaPaste = handleAreaPaste;
+        window.calculateAndRenderResults = calculateAndRenderResults;
+        window.updateTSVPreview = updateTSVPreview;
+        window.copyResultsToExcel = copyResultsToExcel;
+        window.downloadCSV = downloadCSV;
+        window.openPasteModal = openPasteModal;
+        window.closePasteModal = closePasteModal;
+        window.applyPastedData = applyPastedData;
+        window.clearMatrix = clearMatrix;
+        window.loadExampleData = loadExampleData;
+
+        // Inicialização segura
         window.addEventListener('DOMContentLoaded', () => {
             loadExampleData();
         });

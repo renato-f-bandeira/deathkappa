@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Avaliação de Acurácia — Pontius & Millones (2011)</title>
+    <title>Avaliação de Acurácia — Pontius & Millones (2011) | Pontius & Santacruz (2014)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fonte Inter -->
@@ -123,7 +123,7 @@
                     </div>
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Avaliação de Acurácia e Matriz Populacional</h1>
                     <p class="text-petrol-100/80 text-sm mt-1">
-                        Baseado em Pontius Jr. & Millones (2011) — <span class="italic">"Death to Kappa: Birth of Quantity Disagreement and Allocation Disagreement"</span>
+                        Baseado em Pontius Jr. & Millones (2011) e Pontius Jr. & Santacruz (2014) — <span class="italic">Quantidade, Alocação, Troca (Exchange) e Deslocamento (Shift)</span>
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -271,57 +271,77 @@
                         <div class="px-5 py-3 flex items-center justify-between bg-rose-50/40">
                             <div>
                                 <span class="text-rose-950 font-semibold">Discordância em relação à alocação (%)</span>
-                                <span class="block text-[11px] text-rose-800/75">Componente A × 100 (Eq. 5)</span>
+                                <span class="block text-[11px] text-rose-800/75">Componente A = E + S (Eq. 5, 2011)</span>
                             </div>
                             <span id="resAllocationDis" class="font-bold text-rose-700 text-base">0,000</span>
                         </div>
+                        <div class="px-5 py-2.5 pl-8 flex items-center justify-between bg-rose-50/20 border-t border-rose-100/70">
+                            <div>
+                                <span class="text-rose-900 font-medium text-xs sm:text-sm">↳ Troca entre pares / <span class="italic">Exchange</span> (%)</span>
+                                <span class="block text-[11px] text-slate-400">Confusão recíproca E × 100 (Eq. 7, 2014)</span>
+                            </div>
+                            <span id="resExchangeDis" class="font-semibold text-rose-600 text-sm">0,000</span>
+                        </div>
+                        <div class="px-5 py-2.5 pl-8 flex items-center justify-between bg-violet-50/30 border-t border-violet-100/70">
+                            <div>
+                                <span class="text-violet-950 font-medium text-xs sm:text-sm">↳ Deslocamento / <span class="italic">Shift</span> (%)</span>
+                                <span class="block text-[11px] text-slate-400">Confusão não-recíproca S × 100 (Eq. 8, 2014)</span>
+                            </div>
+                            <span id="resShiftDis" class="font-semibold text-violet-700 text-sm">0,000</span>
+                        </div>
                     </div>
 
-                    <!-- Gráfico de Decomposição (Estilo Figura 10 de Pontius & Millones) -->
+                    <!-- Gráfico de Decomposição (Pontius & Millones 2011 + Pontius & Santacruz 2014) -->
                     <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 space-y-3">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-semibold text-slate-700">Partição Populacional (C + Q + A = 100%)</span>
+                            <span class="font-semibold text-slate-700">Partição Populacional (C + Q + E + S = 100%)</span>
                             <span id="resTotalDisLabel" class="text-slate-500 tabular-nums">Discordância Total (D): 0,000%</span>
                         </div>
 
                         <!-- Barra Global 100% -->
                         <div class="w-full h-7 bg-slate-200 rounded-xl overflow-hidden flex shadow-inner">
-                            <div id="barAgreement" class="bg-emerald-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width: 0%" title="Concordância Total"></div>
-                            <div id="barQuantity" class="bg-amber-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width: 0%" title="Discordância de Quantidade"></div>
-                            <div id="barAllocation" class="bg-rose-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width: 0%" title="Discordância de Alocação"></div>
+                            <div id="barAgreement" class="bg-emerald-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width: 0%" title="Concordância Total (C)"></div>
+                            <div id="barQuantity" class="bg-amber-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width: 0%" title="Discordância de Quantidade (Q)"></div>
+                            <div id="barExchange" class="bg-rose-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width: 0%" title="Discordância de Troca / Exchange (E)"></div>
+                            <div id="barShift" class="bg-violet-500 h-full transition-all duration-300 flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="width: 0%" title="Discordância de Deslocamento / Shift (S)"></div>
                         </div>
 
-                        <!-- Barra focada apenas nos componentes de Discordância (Figura 10 pura) -->
+                        <!-- Barra focada apenas nos componentes de Discordância (Figura 5 de 2014) -->
                         <div class="pt-1">
                             <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
-                                <span>Proporção dentro do Erro Total (Figura 10 do artigo):</span>
+                                <span>Decomposição do Erro Total (Fig. 5, 2014):</span>
                                 <span id="disRatioText" class="tabular-nums font-medium text-slate-600">—</span>
                             </div>
                             <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden flex">
-                                <div id="barOnlyQ" class="bg-slate-800 h-full transition-all duration-300" style="width: 50%" title="Fração de Quantidade no Erro"></div>
-                                <div id="barOnlyA" class="bg-slate-400 h-full transition-all duration-300" style="width: 50%" title="Fração de Alocação no Erro"></div>
+                                <div id="barOnlyQ" class="bg-amber-500 h-full transition-all duration-300" style="width: 34%" title="Fração de Quantidade (Q) no Erro"></div>
+                                <div id="barOnlyE" class="bg-rose-500 h-full transition-all duration-300" style="width: 33%" title="Fração de Troca / Exchange (E) no Erro"></div>
+                                <div id="barOnlyS" class="bg-violet-500 h-full transition-all duration-300" style="width: 33%" title="Fração de Deslocamento / Shift (S) no Erro"></div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-600 mt-2">
+                            <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-slate-600 mt-2">
                                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Concordância (C)</span>
                                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>Quantidade (Q)</span>
-                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Alocação (A)</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Troca / Exchange (E)</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500"></span>Deslocamento / Shift (S)</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Coluna Direita: Métricas por Classe, Matriz Populacional e Exportação -->
+            <!-- Coluna Direita: Métricas por Classe, Troca entre Pares, Matriz Populacional e Exportação -->
             <div class="lg:col-span-7 flex flex-col gap-6">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex-1 flex flex-col">
                     <!-- Cabeçalho com Abas e Botões de Exportação -->
                     <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-1 bg-slate-200/70 p-1 rounded-xl">
+                        <div class="flex flex-wrap items-center gap-1 bg-slate-200/70 p-1 rounded-xl">
                             <button id="tabBtnClasses" onclick="switchResultTab('classes')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm transition">
-                                Erros & Acurácias por Classe
+                                Por Classe
+                            </button>
+                            <button id="tabBtnPairwise" onclick="switchResultTab('pairwise')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
+                                Troca entre Pares (<span class="font-serif italic">ε<sub>ij</sub></span>)
                             </button>
                             <button id="tabBtnPopMatrix" onclick="switchResultTab('popMatrix')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
-                                Matriz Populacional (<span class="font-serif italic">p<sub>ij</sub></span>)
+                                Matriz Pop. (<span class="font-serif italic">p<sub>ij</sub></span>)
                             </button>
                             <button id="tabBtnPreview" onclick="switchResultTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
                                 Texto Formatado
@@ -340,30 +360,50 @@
                         </div>
                     </div>
 
-                    <!-- Aba 1: Tabela por Classe (Omissão, Inclusão, Produtor, Usuário + q_g, a_g) -->
+                    <!-- Aba 1: Tabela por Classe (Omissão, Inclusão, Produtor, Usuário + q_g, a_g, e_g, s_g e Figura 6) -->
                     <div id="tabContentClasses" class="p-4 overflow-x-auto custom-scroll flex-1">
-                        <table class="w-full text-sm border-collapse tabular-nums">
+                        <table class="w-full text-xs sm:text-sm border-collapse tabular-nums">
                             <thead>
-                                <tr class="border-b-2 border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                                    <th class="py-2.5 px-3 text-left font-semibold">Classe</th>
-                                    <th class="py-2.5 px-3 text-right font-semibold text-rose-700" title="Erro de Omissão = 100% - Acurácia do Produtor">Omissão</th>
-                                    <th class="py-2.5 px-3 text-right font-semibold text-amber-700" title="Erro de Inclusão (Comissão) = 100% - Acurácia do Usuário">Inclusão</th>
-                                    <th class="py-2.5 px-3 text-right font-semibold text-emerald-700" title="Acurácia do Produtor = p_gg / p_+g">Produtor</th>
-                                    <th class="py-2.5 px-3 text-right font-semibold text-petrol-700" title="Acurácia do Usuário = p_gg / p_g+">Usuário</th>
-                                    <th class="py-2.5 px-3 text-right font-semibold text-slate-500 border-l border-slate-200" title="Discordância de Quantidade da categoria g (Eq. 2): |p_+g - p_g+| × 100">Disc. Quant. (<span class="lowercase font-serif italic">q<sub>g</sub></span>)</th>
-                                    <th class="py-2.5 px-3 text-right font-semibold text-slate-500" title="Discordância de Alocação da categoria g (Eq. 4): 2 × min(p_+g - p_gg, p_g+ - p_gg) × 100">Disc. Aloc. (<span class="lowercase font-serif italic">a<sub>g</sub></span>)</th>
+                                <tr class="border-b-2 border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                                    <th class="py-2.5 px-2.5 text-left font-semibold">Classe</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-rose-700" title="Erro de Omissão = 100% - Acurácia do Produtor">Omissão</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-amber-700" title="Erro de Inclusão (Comissão) = 100% - Acurácia do Usuário">Inclusão</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-emerald-700" title="Acurácia do Produtor = p_gg / p_+g">Produtor</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-petrol-700" title="Acurácia do Usuário = p_gg / p_g+">Usuário</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-amber-800 border-l border-slate-200" title="Discordância de Quantidade q_g (Eq. 2) e viés (c > r superestima; c < r subestima)">Quant. (<span class="lowercase font-serif italic">q<sub>g</sub></span>)</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-slate-600" title="Discordância de Alocação a_g = e_g + s_g (Eq. 4, 2011)">Aloc. (<span class="lowercase font-serif italic">a<sub>g</sub></span>)</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-rose-700" title="Troca / Exchange da categoria g (Eq. 4, 2014)">Troca (<span class="lowercase font-serif italic">e<sub>g</sub></span>)</th>
+                                    <th class="py-2.5 px-2 text-right font-semibold text-violet-700" title="Deslocamento / Shift da categoria g (Eq. 5, 2014): d_g - q_g - e_g">Desloc. (<span class="lowercase font-serif italic">s<sub>g</sub></span>)</th>
+                                    <th class="py-2.5 px-2.5 text-left font-semibold text-slate-500 min-w-[95px]" title="Erro total da categoria d_g = q_g + e_g + s_g (Figura 6 de Pontius & Santacruz, 2014)">Perfil (<span class="lowercase font-serif italic">d<sub>g</sub></span>)</th>
                                 </tr>
                             </thead>
                             <tbody id="classMetricsBody" class="divide-y divide-slate-100">
                                 <!-- Renderizado via JS -->
                             </tbody>
                         </table>
-                        <p class="text-[11px] text-slate-400 mt-3 px-2">
-                            * Todas as taxas de Omissão, Inclusão, Produtor e Usuário são calculadas de forma não-enviesada sobre as proporções da Matriz Populacional Estimada (<span class="font-serif italic">p<sub>ij</sub></span>). Nota: a soma de <span class="font-serif italic">q<sub>g</sub></span> e <span class="font-serif italic">a<sub>g</sub></span> nas classes é dividida por 2 para obter Q e A globais (Eq. 3 e Eq. 5).
-                        </p>
+                        <div class="mt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                            <span>* <strong class="text-slate-600">c &gt; r</strong>: mapa superestima a área da classe &nbsp;|&nbsp; <strong class="text-slate-600">c &lt; r</strong>: mapa subestima a área da classe (Fig. 6, Pontius & Santacruz, 2014).</span>
+                            <span>Soma de <span class="font-serif italic">q<sub>g</sub>, e<sub>g</sub>, s<sub>g</sub></span> dividida por 2 gera Q, E e S globais.</span>
+                        </div>
                     </div>
 
-                    <!-- Aba 2: Matriz Populacional Estimada (Tabela 2 do artigo) -->
+                    <!-- Aba 2: Matriz Triangular de Troca entre Pares (Tabela 4 de Pontius & Santacruz, 2014) -->
+                    <div id="tabContentPairwise" class="p-4 overflow-x-auto custom-scroll hidden flex-1 space-y-4">
+                        <div id="pairwiseInsightBox" class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 text-xs text-slate-700">
+                            <!-- Insight automático via JS -->
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-2 px-1">
+                                <span class="text-xs font-semibold text-slate-600">Tabela 4 (Pontius & Santacruz, 2014) — Troca Recíproca entre Pares <span class="font-serif italic">ε<sub>ij</sub></span> (% da área de estudo)</span>
+                                <span class="text-[11px] text-slate-400"><span class="font-serif italic">ε<sub>ij</sub> = 2 × min(p<sub>ij</sub>, p<sub>ji</sub>) × 100%</span></span>
+                            </div>
+                            <table id="pairwiseMatrixTable" class="w-full text-xs sm:text-sm border-collapse tabular-nums">
+                                <!-- Renderizado via JS -->
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Aba 3: Matriz Populacional Estimada (Tabela 2 do artigo) -->
                     <div id="tabContentPopMatrix" class="p-4 overflow-x-auto custom-scroll hidden flex-1">
                         <div class="flex items-center justify-between mb-2 px-1">
                             <span class="text-xs font-semibold text-slate-600">Tabela 2 (Pontius & Millones, 2011) — Proporções Populacionais Estimadas (<span class="font-serif italic">p<sub>ij</sub></span>)</span>
@@ -377,9 +417,15 @@
                         </table>
                     </div>
 
-                    <!-- Aba 3: Pré-visualização Exata do Bloco Tabulado -->
+                    <!-- Aba 4: Pré-visualização Exata do Bloco Tabulado -->
                     <div id="tabContentPreview" class="p-4 hidden flex-1 flex flex-col">
-                        <p class="text-xs text-slate-500 mb-2">Este é o formato exato (separado por tabulações) copiado pelo botão <strong>"Copiar para Excel"</strong>:</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2.5">
+                            <p class="text-xs text-slate-500">Formato tabulado copiado pelo botão <strong>"Copiar para Excel"</strong>:</p>
+                            <label class="inline-flex items-center gap-2 text-xs font-medium text-petrol-800 bg-petrol-50 border border-petrol-200 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" id="include2014InTSV" checked onchange="updateTSVPreview()" class="rounded border-petrol-300 text-petrol-600 focus:ring-petrol-500">
+                                <span>Incluir Troca (Exchange) e Deslocamento (Shift) de 2014</span>
+                            </label>
+                        </div>
                         <pre id="tsvPreviewBox" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed flex-1 select-all"></pre>
                     </div>
                 </div>
@@ -392,13 +438,13 @@
                 <summary class="px-5 py-4 cursor-pointer flex items-center justify-between text-sm font-semibold text-slate-700 hover:bg-slate-50 transition list-none">
                     <span class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-petrol-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                        Memória de Cálculo — Equações de Pontius Jr. & Millones (2011)
+                        Memória de Cálculo — Equações de Pontius Jr. & Millones (2011) e Pontius Jr. & Santacruz (2014)
                     </span>
                     <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </summary>
-                <div class="px-5 pb-5 pt-2 border-t border-slate-100 text-xs text-slate-600 grid grid-cols-1 md:grid-cols-3 gap-4 leading-relaxed">
+                <div class="px-5 pb-5 pt-2 border-t border-slate-100 text-xs text-slate-600 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 leading-relaxed">
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <h4 class="font-bold text-slate-800 mb-1">1. Matriz Populacional (Eq. 1)</h4>
+                        <h4 class="font-bold text-slate-800 mb-1">1. Matriz Populacional (2011, Eq. 1)</h4>
                         <p>Converte a contagem amostral <span class="font-serif italic">n<sub>ij</sub></span> na proporção não-enviesada da área de estudo <span class="font-serif italic">p<sub>ij</sub></span>:</p>
                         <p class="font-mono bg-white p-2 rounded-lg border border-slate-200 mt-1.5 text-[11px] text-slate-800">
                             p_ij = (n_ij / Σ_j n_ij) × (N_i / Σ_k N_k)
@@ -406,20 +452,31 @@
                         <p class="mt-1.5 text-[11px] text-slate-500">Onde <span class="font-serif italic">N<sub>i</sub></span> é a área ou total de pixels da classe mapeada <span class="font-serif italic">i</span>.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <h4 class="font-bold text-slate-800 mb-1">2. Quantidade & Alocação (Eq. 2 a 7)</h4>
+                        <h4 class="font-bold text-slate-800 mb-1">2. Quantidade & Alocação (2011)</h4>
                         <p class="font-mono bg-white p-2 rounded-lg border border-slate-200 mt-1 text-[11px] text-slate-800 space-y-1">
                             <span class="block">q_g = |p_+g − p_g+| &nbsp;&rarr;&nbsp; Q = (Σ q_g) / 2</span>
                             <span class="block">a_g = 2·min(p_+g − p_gg, p_g+ − p_gg)</span>
                             <span class="block">A = (Σ a_g) / 2 &nbsp;|&nbsp; C = Σ p_gg</span>
                         </p>
-                        <p class="mt-1.5 text-[11px] text-slate-500">A Discordância Total <span class="font-serif italic">D = 1 − C = Q + A</span>.</p>
+                        <p class="mt-1.5 text-[11px] text-slate-500">Discordância Total: <span class="font-serif italic">D = 1 − C = Q + A</span>.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <h4 class="font-bold text-slate-800 mb-1">3. Omissão, Inclusão e Kappa</h4>
+                        <h4 class="font-bold text-slate-800 mb-1">3. Troca & Deslocamento (2014)</h4>
+                        <p class="font-mono bg-white p-2 rounded-lg border border-slate-200 mt-1 text-[11px] text-slate-800 space-y-1">
+                            <span class="block">d_g = (p_+g + p_g+) − 2·p_gg</span>
+                            <span class="block">ε_ij = 2·min(p_ij, p_ji) &nbsp;(para i &gt; j)</span>
+                            <span class="block">e_g = 2·[(Σ_i min(p_ig, p_gi)) − p_gg]</span>
+                            <span class="block">s_g = d_g − q_g − e_g</span>
+                        </p>
+                        <p class="mt-1.5 text-[11px] text-slate-500"><span class="font-serif italic">E = (Σ e_g)/2</span>, <span class="font-serif italic">S = (Σ s_g)/2</span> e <span class="font-serif italic">A = E + S</span>.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <h4 class="font-bold text-slate-800 mb-1">4. Omissão, Inclusão e Kappa</h4>
                         <p class="font-mono bg-white p-2 rounded-lg border border-slate-200 mt-1 text-[11px] text-slate-800 space-y-1">
                             <span class="block">Produtor_g = p_gg / p_+g &nbsp;|&nbsp; Omissão = 1 − Prod.</span>
                             <span class="block">Usuário_g = p_gg / p_g+ &nbsp;|&nbsp; Inclusão = 1 − Usu.</span>
-                            <span class="block">E = Σ (p_+g · p_g+) &nbsp;|&nbsp; Kappa = (C − E)/(1 − E)</span>
+                            <span class="block">E_acaso = Σ (p_+g · p_g+)</span>
+                            <span class="block">Kappa = (C − E_acaso) / (1 − E_acaso)</span>
                         </p>
                     </div>
                 </div>
@@ -582,14 +639,16 @@
 
         function switchResultTab(tab) {
             state.activeTab = tab;
-            const tabs = ['classes', 'popMatrix', 'preview'];
+            const tabs = ['classes', 'pairwise', 'popMatrix', 'preview'];
             const btnIds = {
                 classes: 'tabBtnClasses',
+                pairwise: 'tabBtnPairwise',
                 popMatrix: 'tabBtnPopMatrix',
                 preview: 'tabBtnPreview'
             };
             const contentIds = {
                 classes: 'tabContentClasses',
+                pairwise: 'tabContentPairwise',
                 popMatrix: 'tabContentPopMatrix',
                 preview: 'tabContentPreview'
             };
@@ -734,201 +793,82 @@
         }
 
         // Permite colar direto do Excel clicando em uma célula da matriz!
-        function handleGridPaste(event, startRow, startCol) {
-            const clipboardText = (event.clipboardData || window.clipboardData).getData('text');
-            if (!clipboardText || (!clipboardText.includes('\t') && !clipboardText.includes('\n'))) {
-                return; // Colagem simples de um único valor
-            }
-            event.preventDefault();
-            const rows = clipboardText.replace(/\r/g, '').trim().split('\n').map(r => r.split('\t'));
-            const neededJ = Math.max(state.J, startRow + rows.length);
-            if (neededJ > state.J && neededJ <= 40) {
-                state.J = neededJ;
-                document.getElementById('numClassesInput').value = neededJ;
-            }
-
-            for (let r = 0; r < rows.length; r++) {
-                const targetRow = startRow + r;
-                if (targetRow >= 40) break;
-                for (let c = 0; c < rows[r].length; c++) {
-                    const targetCol = startCol + c;
-                    if (targetCol < state.J) {
-                        state.n[targetRow][targetCol] = parseFlexibleNumber(rows[r][c]);
-                    } else if (targetCol === state.J && state.mode === 'stratified') {
-                        // Se sobrou uma coluna extra à direita, preenche Área/Pixels N_i
-                        state.N[targetRow] = parseFlexibleNumber(rows[r][c]);
-                    }
-                }
-            }
-            renderSampleMatrix();
-            calculateAndRenderResults();
-            showToast('Células coladas diretamente na matriz!');
-        }
-
-        function handleAreaPaste(event, startRow) {
-            const clipboardText = (event.clipboardData || window.clipboardData).getData('text');
-            if (!clipboardText || !clipboardText.includes('\n')) return;
-            event.preventDefault();
-            const lines = clipboardText.replace(/\r/g, '').trim().split('\n');
-            for (let r = 0; r < lines.length; r++) {
-                const targetRow = startRow + r;
-                if (targetRow < state.J) {
-                    const firstCol = lines[r].split('\t')[0];
-                    state.N[targetRow] = parseFlexibleNumber(firstCol);
-                }
-            }
-            renderSampleMatrix();
-            calculateAndRenderResults();
-            showToast('Valores de Área / Pixels colados!');
-        }
-
-        // =========================================================================
-        // CÁLCULOS MATEMÁTICOS EXATOS — PONTIUS & MILLONES (2011) (Equações 1 a 11)
-        // =========================================================================
-        function calculateAndRenderResults() {
-            const J = state.J;
-            const isStratified = state.mode === 'stratified';
-
-            // 1. Somas amostrais das linhas, colunas e diagonal
-            const rowSampleSums = Array(J).fill(0);
-            const colSampleSums = Array(J).fill(0);
-            let totalSamplePoints = 0;
-            let totalSampleHits = 0;
-
-            for (let i = 0; i < J; i++) {
-                for (let j = 0; j < J; j++) {
-                    const val = state.n[i][j] || 0;
-                    rowSampleSums[i] += val;
-                    colSampleSums[j] += val;
-                    totalSamplePoints += val;
-                    if (i === j) totalSampleHits += val;
-                }
-            }
-
-            // Soma total de Área / Pixels N_total
-            let totalArea = 0;
-            for (let i = 0; i < J; i++) {
-                totalArea += (state.N[i] || 0);
-            }
-
-            // Atualizar totais na Tabela 1 (DOM)
-            for (let i = 0; i < J; i++) {
-                const rEl = document.getElementById(`rowSum_${i}`);
-                if (rEl) rEl.textContent = fmtInt(rowSampleSums[i]);
-            }
-            for (let j = 0; j < J; j++) {
-                const cEl = document.getElementById(`colSum_${j}`);
-                if (cEl) cEl.textContent = fmtInt(colSampleSums[j]);
-            }
-            const grandSampleEl = document.getElementById('grandSampleSum');
-            if (grandSampleEl) grandSampleEl.textContent = fmtInt(totalSamplePoints);
-
-            if (isStratified) {
-                const grandAreaEl = document.getElementById('grandAreaSum');
-                if (grandAreaEl) {
-                    grandAreaEl.textContent = Number.isInteger(totalArea)
-                        ? fmtInt(totalArea)
-                        : fmtDec(totalArea, 2);
-                }
-            }
-
-            // Verificação de avisos (ex: linha com área N_i > 0 mas sem pontos amostrais n_i+ == 0)
-            const warnings = [];
-            if (isStratified) {
-                if (totalArea <= 0 && totalSamplePoints > 0) {
-                    warnings.push('Preencha a coluna "Área ou Nº Pixels (N_i)" para ponderar a matriz populacional (ou alterne para Matriz Amostral Direta).');
-                } else {
-                    const missingSampleClasses = [];
-                    for (let i = 0; i < J; i++) {
-                        if (state.N[i] > 0 && rowSampleSums[i] === 0) {
-                            missingSampleClasses.push(state.classNames[i]);
-                        }
-                    }
-                    if (missingSampleClasses.length > 0) {
-                        warnings.push(`As seguintes classes possuem Área/Pixels > 0, mas nenhum ponto amostral na linha: ${missingSampleClasses.join(', ')}. A soma populacional ficará menor que 100% até preenchê-las.`);
-                    }
-                }
-            }
-
-            const warningBanner = document.getElementById('warningBanner');
-            const warningText = document.getElementById('warningText');
-            if (warnings.length > 0) {
-                warningBanner.classList.remove('hidden');
-                warningText.textContent = warnings.join(' ');
-            } else {
-                warningBanner.classList.add('hidden');
-            }
-
-            // 2. Construção da Matriz Populacional Estimada p_ij (Tabela 2, Equação 1)
-            // p_ij = (n_ij / sum_j(n_ij)) * (N_i / sum_k(N_k))
-            const p = Array.from({ length: J }, () => Array(J).fill(0));
-            let validCalculation = false;
-
-            if (isStratified) {
-                if (totalArea > 0 && totalSamplePoints > 0) {
-                    validCalculation = true;
-                    for (let i = 0; i < J; i++) {
-                        if (rowSampleSums[i] > 0 && state.N[i] > 0) {
-                            const weight_i = state.N[i] / totalArea;
-                            for (let j = 0; j < J; j++) {
-                                p[i][j] = (state.n[i][j] / rowSampleSums[i]) * weight_i;
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (totalSamplePoints > 0) {
-                    validCalculation = true;
-                    for (let i = 0; i < J; i++) {
-                        for (let j = 0; j < J; j++) {
-                            p[i][j] = state.n[i][j] / totalSamplePoints;
-                        }
-                    }
-                }
-            }
-
-            // 3. Totais marginais populacionais:
-            // pRow[g] = p_{g+} = soma_j(p_gj) -> Total classificado da classe g
-            // pCol[g] = p_{+g} = soma_i(p_ig) -> Total referência da classe g
-            const pRow = Array(J).fill(0);
-            const pCol = Array(J).fill(0);
-            let pTotalSum = 0;
-
-            for (let i = 0; i < J; i++) {
-                for (let j = 0; j < J; j++) {
-                    pRow[i] += p[i][j];
-                    pCol[j] += p[i][j];
-                    pTotalSum += p[i][j];
-                }
-            }
-
-            // 4. Parâmetros Globais e por Classe (Equações 2 a 11)
-            let C = 0; // Concordância total (proporção 0..1) - Eq. 6
+            // 4. Parâmetros Globais, por Classe e Troca entre Pares (Pontius & Millones 2011 + Pontius & Santacruz 2014)
+            let C = 0; // Concordância total (proporção 0..1) - Eq. 6 (2011)
             let sum_qg = 0;
             let sum_ag = 0;
-            let E = 0; // Concordância esperada ao acaso - Eq. 8 e 9
+            let sum_eg = 0;
+            let sum_sg = 0;
+            let E_chance = 0; // Concordância esperada ao acaso - Eq. 8 e 9 (2011)
+
+            // Matriz triangular de Troca entre Pares eps[i][j] (Eq. 3 de 2014, apenas i > j)
+            const eps = Array.from({ length: J }, () => Array(J).fill(0));
+            const rankedPairs = [];
+
+            for (let i = 1; i < J; i++) {
+                for (let j = 0; j < i; j++) {
+                    const pairExch = 2 * Math.min(p[i][j], p[j][i]);
+                    eps[i][j] = pairExch;
+                    if (pairExch > 1e-12) {
+                        rankedPairs.push({
+                            i,
+                            j,
+                            classI: state.classNames[i],
+                            classJ: state.classNames[j],
+                            eps_pct: pairExch * 100
+                        });
+                    }
+                }
+            }
+            rankedPairs.sort((a, b) => b.eps_pct - a.eps_pct);
 
             const classMetrics = [];
 
             for (let g = 0; g < J; g++) {
                 const p_gg = p[g][g];
-                const p_plus_g = pCol[g]; // Referência (coluna g)
-                const p_g_plus = pRow[g]; // Classificado (linha g)
+                const p_plus_g = pCol[g]; // Referência r (coluna g)
+                const p_g_plus = pRow[g]; // Classificado c (linha g)
 
                 C += p_gg;
 
-                // Eq. 2: Discordância de quantidade da categoria g
+                // Eq. 1 (2014): Diferença total da categoria g
+                const d_g = Math.max(0, (p_plus_g + p_g_plus) - 2 * p_gg);
+
+                // Eq. 2 (2011 & 2014): Discordância de quantidade da categoria g
                 const q_g = Math.abs(p_plus_g - p_g_plus);
                 sum_qg += q_g;
 
-                // Eq. 4: Discordância de alocação da categoria g
-                const omissionProp_g = p_plus_g - p_gg;
-                const inclusionProp_g = p_g_plus - p_gg;
-                const a_g = 2 * Math.min(Math.max(0, omissionProp_g), Math.max(0, inclusionProp_g));
+                // Direção do viés de quantidade (Figura 6 de Pontius & Santacruz, 2014)
+                let biasLabel = 'c = r';
+                let biasDesc = 'Equilibrado';
+                if (p_g_plus - p_plus_g > 1e-9) {
+                    biasLabel = 'c > r';
+                    biasDesc = 'Superestimado no mapa';
+                } else if (p_plus_g - p_g_plus > 1e-9) {
+                    biasLabel = 'c < r';
+                    biasDesc = 'Subestimado no mapa';
+                }
+
+                // Eq. 4 (2011): Discordância de alocação da categoria g
+                const omissionProp_g = Math.max(0, p_plus_g - p_gg);
+                const inclusionProp_g = Math.max(0, p_g_plus - p_gg);
+                const a_g = 2 * Math.min(omissionProp_g, inclusionProp_g);
                 sum_ag += a_g;
 
-                // Eq. 8: Concordância esperada para categoria g
-                E += p_plus_g * p_g_plus;
+                // Eq. 4 (2014): Componente de Troca (Exchange) da categoria g
+                let minSum_g = 0;
+                for (let i = 0; i < J; i++) {
+                    minSum_g += Math.min(p[i][g], p[g][i]);
+                }
+                const e_g = Math.max(0, 2 * (minSum_g - p_gg));
+                sum_eg += e_g;
+
+                // Eq. 5 (2014): Componente de Deslocamento (Shift) da categoria g
+                const s_g = Math.max(0, d_g - q_g - e_g);
+                sum_sg += s_g;
+
+                // Eq. 8 (2011): Concordância esperada ao acaso para categoria g
+                E_chance += p_plus_g * p_g_plus;
 
                 // Métricas por classe sobre p_ij (%)
                 const producer = p_plus_g > 0 ? (p_gg / p_plus_g) * 100 : null;
@@ -942,20 +882,27 @@
                     inclusion,
                     producer,
                     user,
+                    d_g_pct: d_g * 100,
                     q_g_pct: q_g * 100,
-                    a_g_pct: a_g * 100
+                    a_g_pct: a_g * 100,
+                    e_g_pct: e_g * 100,
+                    s_g_pct: s_g * 100,
+                    biasLabel,
+                    biasDesc
                 });
             }
 
-            // Eq. 3 e Eq. 5
+            // Componentes Globais (Eqs. 3 e 5 de 2011; Eqs. 6 a 9 de 2014)
             const Q = sum_qg / 2;
             const A = sum_ag / 2;
+            const Exch = sum_eg / 2;
+            const Shift = sum_sg / 2;
             const D = Q + A;
 
-            // Eq. 11: Kappa padrão
+            // Eq. 11 (2011): Kappa padrão
             let kappa = null;
-            if (validCalculation && (1 - E) > 1e-12) {
-                kappa = (C - E) / (1 - E);
+            if (validCalculation && (1 - E_chance) > 1e-12) {
+                kappa = (C - E_chance) / (1 - E_chance);
             } else if (validCalculation && C >= 0.999999) {
                 kappa = 1.0;
             }
@@ -969,11 +916,15 @@
                 C_pct: validCalculation ? C * 100 : 0,
                 Q_pct: validCalculation ? Q * 100 : 0,
                 A_pct: validCalculation ? A * 100 : 0,
+                Exch_pct: validCalculation ? Exch * 100 : 0,
+                Shift_pct: validCalculation ? Shift * 100 : 0,
                 D_pct: validCalculation ? D * 100 : 0,
                 p,
                 pRow,
                 pCol,
                 pTotalSum,
+                eps,
+                rankedPairs,
                 classMetrics
             };
 
@@ -984,64 +935,172 @@
             document.getElementById('resOverallAgreement').textContent = validCalculation ? fmtDec(C * 100, 3) : '0,000';
             document.getElementById('resQuantityDis').textContent = validCalculation ? fmtDec(Q * 100, 3) : '0,000';
             document.getElementById('resAllocationDis').textContent = validCalculation ? fmtDec(A * 100, 3) : '0,000';
+            document.getElementById('resExchangeDis').textContent = validCalculation ? fmtDec(Exch * 100, 3) : '0,000';
+            document.getElementById('resShiftDis').textContent = validCalculation ? fmtDec(Shift * 100, 3) : '0,000';
             document.getElementById('resTotalDisLabel').textContent = `Discordância Total (D): ${validCalculation ? fmtDec(D * 100, 3) : '0,000'}%`;
 
-            // Atualizar Barras Empilhadas
+            // Atualizar Barras Empilhadas Globais (C + Q + E + S = 100%)
             const cPct = validCalculation ? Math.max(0, Math.min(100, C * 100)) : 0;
             const qPct = validCalculation ? Math.max(0, Math.min(100, Q * 100)) : 0;
-            const aPct = validCalculation ? Math.max(0, Math.min(100, A * 100)) : 0;
+            const ePct = validCalculation ? Math.max(0, Math.min(100, Exch * 100)) : 0;
+            const sPct = validCalculation ? Math.max(0, Math.min(100, Shift * 100)) : 0;
 
             const barC = document.getElementById('barAgreement');
             const barQ = document.getElementById('barQuantity');
-            const barA = document.getElementById('barAllocation');
+            const barE = document.getElementById('barExchange');
+            const barS = document.getElementById('barShift');
 
             barC.style.width = `${cPct}%`;
             barQ.style.width = `${qPct}%`;
-            barA.style.width = `${aPct}%`;
+            barE.style.width = `${ePct}%`;
+            barS.style.width = `${sPct}%`;
 
             barC.textContent = cPct >= 10 ? `${fmtDec(cPct, 1)}%` : '';
             barQ.textContent = qPct >= 8 ? `${fmtDec(qPct, 1)}%` : '';
-            barA.textContent = aPct >= 8 ? `${fmtDec(aPct, 1)}%` : '';
+            barE.textContent = ePct >= 8 ? `${fmtDec(ePct, 1)}%` : '';
+            barS.textContent = sPct >= 8 ? `${fmtDec(sPct, 1)}%` : '';
 
-            // Barra secundária: proporção entre Q e A dentro do erro total D
+            // Barra secundária: proporção entre Q, E e S dentro do erro total D (Figura 5 de 2014)
             const barOnlyQ = document.getElementById('barOnlyQ');
-            const barOnlyA = document.getElementById('barOnlyA');
+            const barOnlyE = document.getElementById('barOnlyE');
+            const barOnlyS = document.getElementById('barOnlyS');
             const disRatioText = document.getElementById('disRatioText');
 
             if (validCalculation && D > 1e-9) {
                 const qShare = (Q / D) * 100;
-                const aShare = (A / D) * 100;
+                const eShare = (Exch / D) * 100;
+                const sShare = (Shift / D) * 100;
                 barOnlyQ.style.width = `${qShare}%`;
-                barOnlyA.style.width = `${aShare}%`;
-                disRatioText.textContent = `${fmtDec(qShare, 1)}% Quantidade vs. ${fmtDec(aShare, 1)}% Alocação`;
+                barOnlyE.style.width = `${eShare}%`;
+                barOnlyS.style.width = `${sShare}%`;
+                disRatioText.textContent = `${fmtDec(qShare, 1)}% Quant. | ${fmtDec(eShare, 1)}% Troca | ${fmtDec(sShare, 1)}% Desloc.`;
             } else {
                 barOnlyQ.style.width = '0%';
-                barOnlyA.style.width = '0%';
+                barOnlyE.style.width = '0%';
+                barOnlyS.style.width = '0%';
                 disRatioText.textContent = 'Sem discordância registrada';
             }
 
-            // 6. Renderizar Tabela de Métricas por Classe
+            // 6. Renderizar Tabela de Métricas por Classe + Mini Barra Figura 6 (2014)
+            const maxDg = Math.max(...classMetrics.map(m => m.d_g_pct), 1e-6);
             const tbody = document.getElementById('classMetricsBody');
             let rowsHtml = '';
             for (let g = 0; g < J; g++) {
                 const m = classMetrics[g];
+                const badgeClass = m.biasLabel === 'c > r'
+                    ? 'bg-amber-100 text-amber-800 border-amber-200'
+                    : (m.biasLabel === 'c < r' ? 'bg-sky-100 text-sky-800 border-sky-200' : 'bg-slate-100 text-slate-600 border-slate-200');
+
+                const qW = validCalculation ? (m.q_g_pct / maxDg) * 100 : 0;
+                const eW = validCalculation ? (m.e_g_pct / maxDg) * 100 : 0;
+                const sW = validCalculation ? (m.s_g_pct / maxDg) * 100 : 0;
+
                 rowsHtml += `<tr class="hover:bg-slate-50 transition-colors">
-                    <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(m.name)}</td>
-                    <td class="py-2.5 px-3 text-right text-rose-700 font-medium">${validCalculation ? fmtPct(m.omission, 2) : '—'}</td>
-                    <td class="py-2.5 px-3 text-right text-amber-700 font-medium">${validCalculation ? fmtPct(m.inclusion, 2) : '—'}</td>
-                    <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold">${validCalculation ? fmtPct(m.producer, 2) : '—'}</td>
-                    <td class="py-2.5 px-3 text-right text-petrol-700 font-semibold">${validCalculation ? fmtPct(m.user, 2) : '—'}</td>
-                    <td class="py-2.5 px-3 text-right text-slate-600 border-l border-slate-100">${validCalculation ? fmtPct(m.q_g_pct, 2) : '—'}</td>
-                    <td class="py-2.5 px-3 text-right text-slate-600">${validCalculation ? fmtPct(m.a_g_pct, 2) : '—'}</td>
+                    <td class="py-2.5 px-2.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(m.name)}</td>
+                    <td class="py-2.5 px-2 text-right text-rose-700 font-medium">${validCalculation ? fmtPct(m.omission, 2) : '—'}</td>
+                    <td class="py-2.5 px-2 text-right text-amber-700 font-medium">${validCalculation ? fmtPct(m.inclusion, 2) : '—'}</td>
+                    <td class="py-2.5 px-2 text-right text-emerald-700 font-semibold">${validCalculation ? fmtPct(m.producer, 2) : '—'}</td>
+                    <td class="py-2.5 px-2 text-right text-petrol-700 font-semibold">${validCalculation ? fmtPct(m.user, 2) : '—'}</td>
+                    <td class="py-2.5 px-2 text-right text-slate-700 border-l border-slate-100 whitespace-nowrap">
+                        <span>${validCalculation ? fmtPct(m.q_g_pct, 2) : '—'}</span>
+                        ${validCalculation ? `<span class="ml-1 inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded border ${badgeClass}" title="${m.biasDesc}">${escapeHtml(m.biasLabel)}</span>` : ''}
+                    </td>
+                    <td class="py-2.5 px-2 text-right text-slate-600">${validCalculation ? fmtPct(m.a_g_pct, 2) : '—'}</td>
+                    <td class="py-2.5 px-2 text-right text-rose-700 font-medium">${validCalculation ? fmtPct(m.e_g_pct, 2) : '—'}</td>
+                    <td class="py-2.5 px-2 text-right text-violet-700 font-medium">${validCalculation ? fmtPct(m.s_g_pct, 2) : '—'}</td>
+                    <td class="py-2.5 px-2.5">
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex" title="Erro da classe (${fmtPct(m.d_g_pct, 2)}): Quantidade ${fmtPct(m.q_g_pct, 2)} | Troca ${fmtPct(m.e_g_pct, 2)} | Deslocamento ${fmtPct(m.s_g_pct, 2)}">
+                            <div class="bg-amber-500 h-full" style="width:${qW}%"></div>
+                            <div class="bg-rose-500 h-full" style="width:${eW}%"></div>
+                            <div class="bg-violet-500 h-full" style="width:${sW}%"></div>
+                        </div>
+                    </td>
                 </tr>`;
             }
             tbody.innerHTML = rowsHtml;
 
-            // 7. Renderizar Matriz Populacional Estimada (Tabela 2)
+            // 7. Renderizar Matriz Triangular de Troca entre Pares (Tabela 4 de 2014)
+            renderPairwiseExchangeTable(eps, rankedPairs, validCalculation);
+
+            // 8. Renderizar Matriz Populacional Estimada (Tabela 2 de 2011)
             renderPopulationMatrixTable(p, pRow, pCol, pTotalSum, validCalculation);
 
-            // 8. Atualizar Pré-visualização de Texto Tabulado (TSV)
-            document.getElementById('tsvPreviewBox').textContent = buildFormattedTSV();
+            // 9. Atualizar Pré-visualização de Texto Tabulado (TSV)
+            updateTSVPreview();
+        }
+
+        function renderPairwiseExchangeTable(eps, rankedPairs, valid) {
+            const J = state.J;
+            const insightBox = document.getElementById('pairwiseInsightBox');
+            const table = document.getElementById('pairwiseMatrixTable');
+
+            if (!valid) {
+                insightBox.innerHTML = '<span class="text-slate-500">Preencha a matriz amostral e a área/pixels para visualizar as trocas recíprocas entre pares de classes.</span>';
+                table.innerHTML = '';
+                return;
+            }
+
+            if (rankedPairs.length === 0) {
+                insightBox.innerHTML = '<strong>Nenhuma troca recíproca detectada (Exchange = 0,00%):</strong> Não há pares de classes confundindo-se mutuamente ao mesmo tempo.';
+            } else {
+                const top = rankedPairs[0];
+                const topList = rankedPairs.slice(0, 3).map((item, idx) =>
+                    `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-rose-200 text-rose-900 font-medium">${idx + 1}º ${escapeHtml(item.classI)} ↔ ${escapeHtml(item.classJ)}: <strong>${fmtPct(item.eps_pct, 2)}</strong></span>`
+                ).join(' ');
+
+                insightBox.innerHTML = `
+                    <div class="space-y-1.5">
+                        <p class="font-semibold text-rose-950">Diagnóstico de Confusão Recíproca (Seção 4, Pontius & Santacruz, 2014):</p>
+                        <p>O par <strong>${escapeHtml(top.classI)} ↔ ${escapeHtml(top.classJ)}</strong> responde pela maior troca mútua (<strong>${fmtPct(top.eps_pct, 2)}</strong> da área total de estudo). Se essas duas classes fossem agrupadas em uma única classe temática, <strong>${fmtPct(top.eps_pct, 2)}</strong> do erro global do mapa desapareceria.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">${topList}</div>
+                        ${J === 2 ? '<p class="text-[11px] text-slate-500 pt-1">Nota: Com apenas J = 2 classes, toda discordância de alocação é Troca (Exchange) e o Deslocamento (Shift) é matematicamente 0%.</p>' : ''}
+                    </div>
+                `;
+            }
+
+            // Valor máximo para intensidade de cor (heatmap suave)
+            let maxEps = 0;
+            for (let i = 1; i < J; i++) {
+                for (let j = 0; j < i; j++) {
+                    if (eps[i][j] > maxEps) maxEps = eps[i][j];
+                }
+            }
+
+            // Tabela triangular inferior igual à Tabela 4 do artigo (Linhas: i = 1..J-1, Colunas: j = 0..J-2)
+            let html = '<thead><tr class="bg-slate-100 border-b border-slate-200 text-slate-600">';
+            html += '<th class="p-2 text-left font-semibold border-r border-slate-200">Par de Classes (<span class="font-serif italic">i &gt; j</span>)</th>';
+            for (let j = 0; j < J - 1; j++) {
+                html += `<th class="p-2 text-right font-semibold">${escapeHtml(state.classNames[j])}</th>`;
+            }
+            html += '</tr></thead><tbody class="divide-y divide-slate-100">';
+
+            for (let i = 1; i < J; i++) {
+                html += '<tr class="hover:bg-slate-50/60">';
+                html += `<td class="p-2 font-semibold text-slate-800 border-r border-slate-200 bg-slate-50/50">${escapeHtml(state.classNames[i])}</td>`;
+                for (let j = 0; j < J - 1; j++) {
+                    if (j < i) {
+                        const valPct = eps[i][j] * 100;
+                        const intensity = maxEps > 0 ? (eps[i][j] / maxEps) : 0;
+                        let cellStyle = 'text-slate-600';
+                        if (intensity >= 0.65 && valPct > 0) {
+                            cellStyle = 'bg-rose-100/90 text-rose-950 font-bold';
+                        } else if (intensity >= 0.25 && valPct > 0) {
+                            cellStyle = 'bg-rose-50 text-rose-800 font-semibold';
+                        }
+                        html += `<td class="p-2 text-right ${cellStyle}">${fmtDec(valPct, 2)}%</td>`;
+                    } else {
+                        html += '<td class="p-2 text-right text-slate-300 bg-slate-50/40">—</td>';
+                    }
+                }
+                html += '</tr>';
+            }
+            html += '</tbody>';
+            table.innerHTML = html;
+        }
+
+        function updateTSVPreview() {
+            const box = document.getElementById('tsvPreviewBox');
+            if (box) box.textContent = buildFormattedTSV();
         }
 
         function renderPopulationMatrixTable(p, pRow, pCol, pTotalSum, valid) {
@@ -1084,11 +1143,14 @@
         }
 
         // =========================================================================
-        // GERAÇÃO DO TEXTO FORMATADO (LAYOUT EXATO DO USUÁRIO) & EXPORTAÇÃO CSV
+        // GERAÇÃO DO TEXTO FORMATADO (LAYOUT EXATO DO USUÁRIO + EXTENSÃO 2014 OPCIONAL) & EXPORTAÇÃO CSV
         // =========================================================================
         function buildFormattedTSV() {
             const r = state.lastResults;
             if (!r) return '';
+
+            const include2014El = document.getElementById('include2014InTSV');
+            const include2014 = include2014El ? include2014El.checked : true;
 
             const lines = [];
             lines.push(`Pontos de referência\t${Math.round(r.totalSamplePoints)}`);
@@ -1097,15 +1159,54 @@
             lines.push(`Concordância total \t${r.validCalculation ? fmtDec(r.C_pct, 3) : '0,000'}`);
             lines.push(`Discordância em relação à quantidade \t${r.validCalculation ? fmtDec(r.Q_pct, 3) : '0,000'}`);
             lines.push(`Discordância em relação à alocação \t${r.validCalculation ? fmtDec(r.A_pct, 3) : '0,000'}`);
+
+            if (include2014) {
+                lines.push(`Discordância de troca (Exchange) \t${r.validCalculation ? fmtDec(r.Exch_pct, 3) : '0,000'}`);
+                lines.push(`Discordância de deslocamento (Shift) \t${r.validCalculation ? fmtDec(r.Shift_pct, 3) : '0,000'}`);
+            }
+
             lines.push('');
-            lines.push(`\tOmissão\tInclusão\tProdutor\tUsuário`);
+            if (include2014) {
+                lines.push(`\tOmissão\tInclusão\tProdutor\tUsuário\tQuant. (q_g)\tAloc. (a_g)\tTroca (e_g)\tDesloc. (s_g)\tViés`);
+            } else {
+                lines.push(`\tOmissão\tInclusão\tProdutor\tUsuário`);
+            }
 
             for (const m of r.classMetrics) {
                 const om = r.validCalculation ? fmtPct(m.omission, 2) : '—';
                 const inc = r.validCalculation ? fmtPct(m.inclusion, 2) : '—';
                 const prod = r.validCalculation ? fmtPct(m.producer, 2) : '—';
                 const usr = r.validCalculation ? fmtPct(m.user, 2) : '—';
-                lines.push(`${m.name}\t${om}\t${inc}\t${prod}\t${usr}`);
+                if (include2014) {
+                    const qg = r.validCalculation ? fmtPct(m.q_g_pct, 2) : '—';
+                    const ag = r.validCalculation ? fmtPct(m.a_g_pct, 2) : '—';
+                    const eg = r.validCalculation ? fmtPct(m.e_g_pct, 2) : '—';
+                    const sg = r.validCalculation ? fmtPct(m.s_g_pct, 2) : '—';
+                    const bias = r.validCalculation ? m.biasLabel : '—';
+                    lines.push(`${m.name}\t${om}\t${inc}\t${prod}\t${usr}\t${qg}\t${ag}\t${eg}\t${sg}\t${bias}`);
+                } else {
+                    lines.push(`${m.name}\t${om}\t${inc}\t${prod}\t${usr}`);
+                }
+            }
+
+            if (include2014 && state.J >= 2) {
+                lines.push('');
+                lines.push(`Troca Recíproca entre Pares (Exchange % - Tabela 4, Pontius & Santacruz, 2014)`);
+                const pairHeader = ['Classe'];
+                for (let j = 0; j < state.J - 1; j++) pairHeader.push(state.classNames[j]);
+                lines.push(pairHeader.join('\t'));
+
+                for (let i = 1; i < state.J; i++) {
+                    const row = [state.classNames[i]];
+                    for (let j = 0; j < state.J - 1; j++) {
+                        if (j < i) {
+                            row.push(r.validCalculation ? fmtPct(r.eps[i][j] * 100, 2) : '—');
+                        } else {
+                            row.push('');
+                        }
+                    }
+                    lines.push(row.join('\t'));
+                }
             }
 
             return lines.join('\n');
@@ -1140,16 +1241,18 @@
             const sep = ';';
             const lines = [];
 
-            lines.push(`"Resumo Global de Acurácia (Pontius & Millones, 2011)"`);
+            lines.push(`"Resumo Global de Acurácia (Pontius & Millones, 2011; Pontius & Santacruz, 2014)"`);
             lines.push(`"Pontos de referência"${sep}${Math.round(r.totalSamplePoints)}`);
             lines.push(`"Número de acertos"${sep}${Math.round(r.totalSampleHits)}`);
             lines.push(`"Coeficiente de concordância Kappa"${sep}"${r.validCalculation && r.kappa !== null ? fmtDec(r.kappa, 3) : ''}"`);
-            lines.push(`"Concordância total"${sep}"${fmtDec(r.C_pct, 3)}"`);
-            lines.push(`"Discordância em relação à quantidade"${sep}"${fmtDec(r.Q_pct, 3)}"`);
-            lines.push(`"Discordância em relação à alocação"${sep}"${fmtDec(r.A_pct, 3)}"`);
+            lines.push(`"Concordância total (%)"${sep}"${fmtDec(r.C_pct, 3)}"`);
+            lines.push(`"Discordância em relação à quantidade (%)"${sep}"${fmtDec(r.Q_pct, 3)}"`);
+            lines.push(`"Discordância em relação à alocação (%)"${sep}"${fmtDec(r.A_pct, 3)}"`);
+            lines.push(`"Discordância de troca / Exchange (%)"${sep}"${fmtDec(r.Exch_pct, 3)}"`);
+            lines.push(`"Discordância de deslocamento / Shift (%)"${sep}"${fmtDec(r.Shift_pct, 3)}"`);
             lines.push('');
 
-            lines.push(`"Classe"${sep}"Omissão"${sep}"Inclusão"${sep}"Produtor"${sep}"Usuário"${sep}"Disc. Quantidade (q_g)"${sep}"Disc. Alocação (a_g)"`);
+            lines.push(`"Classe"${sep}"Omissão"${sep}"Inclusão"${sep}"Produtor"${sep}"Usuário"${sep}"Disc. Quantidade (q_g)"${sep}"Viés Quantidade"${sep}"Disc. Alocação (a_g)"${sep}"Troca / Exchange (e_g)"${sep}"Deslocamento / Shift (s_g)"${sep}"Diferença Total Classe (d_g)"`);
             for (const m of r.classMetrics) {
                 lines.push([
                     `"${m.name.replace(/"/g, '""')}"`,
@@ -1158,8 +1261,26 @@
                     `"${r.validCalculation ? fmtPct(m.producer, 2) : ''}"`,
                     `"${r.validCalculation ? fmtPct(m.user, 2) : ''}"`,
                     `"${r.validCalculation ? fmtPct(m.q_g_pct, 2) : ''}"`,
-                    `"${r.validCalculation ? fmtPct(m.a_g_pct, 2) : ''}"`
+                    `"${r.validCalculation ? m.biasLabel : ''}"`,
+                    `"${r.validCalculation ? fmtPct(m.a_g_pct, 2) : ''}"`,
+                    `"${r.validCalculation ? fmtPct(m.e_g_pct, 2) : ''}"`,
+                    `"${r.validCalculation ? fmtPct(m.s_g_pct, 2) : ''}"`,
+                    `"${r.validCalculation ? fmtPct(m.d_g_pct, 2) : ''}"`
                 ].join(sep));
+            }
+
+            lines.push('');
+            lines.push(`"Troca Recíproca entre Pares - Exchange (% da área de estudo, Tabela 4 de Pontius & Santacruz, 2014)"`);
+            const pairHeader = [`"Par de Classes"`];
+            for (let j = 0; j < state.J - 1; j++) pairHeader.push(`"${state.classNames[j].replace(/"/g, '""')}"`);
+            lines.push(pairHeader.join(sep));
+
+            for (let i = 1; i < state.J; i++) {
+                const pRowCsv = [`"${state.classNames[i].replace(/"/g, '""')}"`];
+                for (let j = 0; j < state.J - 1; j++) {
+                    pRowCsv.push(j < i && r.validCalculation ? `"${fmtPct(r.eps[i][j] * 100, 2)}"` : `""`);
+                }
+                lines.push(pRowCsv.join(sep));
             }
 
             lines.push('');
@@ -1181,7 +1302,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = 'acuracia_pontius_millones.csv';
+            link.download = 'acuracia_pontius_2011_2014.csv';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
